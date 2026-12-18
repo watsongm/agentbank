@@ -10,7 +10,7 @@ main{max-width:1220px;margin:auto;padding:36px 5% 52px}.eyebrow{font-size:12px;t
 .decision{background:var(--ink);color:white;padding:19px 22px;border-radius:12px}.decision b{display:block;color:#f1cf88;font-size:12px;letter-spacing:.1em;text-transform:uppercase}.decision p{font-size:20px;font-weight:650}.detail{margin-top:18px;color:var(--muted);font-size:14px}.foot{display:flex;justify-content:space-between;margin-top:24px;gap:12px}.foot a{font-weight:650}
 .steps{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}.step{flex:1;min-width:110px;background:#f0f4f7;border-radius:10px;padding:12px}.step b{display:block}.step small{color:var(--muted)} .rowlabel{font-size:13px;font-weight:750;color:var(--gold);margin:16px 0 8px;text-transform:uppercase}
 @media(max-width:700px){.two,.three,.impacts{grid-template-columns:1fr}.back{margin-left:0}main{padding-top:24px}}
-</style></head><body><header><div class="brand"><span class="mark">AB</span><strong>agentBANK</strong><span>Executive Briefing</span><a class="back" href="/">← Interactive platform</a></div></header><nav aria-label="Briefing pages"><a href="#relationship" data-tab="relationship">01 · Customer relationship</a></nav><main><section id="relationship" class="page" ><div class="eyebrow">01 · Customer relationship</div>
+</style></head><body><header><div class="brand"><span class="mark">AB</span><strong>agentBANK</strong><span>Executive Briefing</span><a class="back" href="/">← Interactive platform</a></div></header><nav aria-label="Briefing pages"><a href="#relationship" data-tab="relationship">01 · Customer relationship</a><a href="#journey" data-tab="journey">03 · Customer experience</a></nav><main><section id="relationship" class="page" ><div class="eyebrow">01 · Customer relationship</div>
 <h1>The bank can serve customers wherever they start the conversation.</h1>
 <p class="intro">A personal assistant could become the front door. The bank still owns the financial services, permissions and records behind each action.</p>
 <div class="visual">
@@ -27,7 +27,31 @@ main{max-width:1220px;margin:auto;padding:36px 5% 52px}.eyebrow{font-size:12px;t
 </div>
 <div class="impacts"><div><b>Opportunity</b>Reach customers through more channels.</div><div><b>Risk</b>The bank may lose visibility into the customer relationship.</div><div><b>Action</b>Define which services and safeguards partners can access.</div></div>
 <div class="decision"><b>Decision to make</b><p>Which banking services should be available through assistants?</p></div>
-<a class="detail" href="agentbank-technical-briefing.html?ex=1">Explore technical details ↗</a><div class="foot"><a href="#relationship">← Previous</a><a href="#relationship">Next →</a></div></section></main><script>
+<a class="detail" href="agentbank-technical-briefing.html?ex=1">Explore technical details ↗</a><div class="foot"><a href="#journey">← Previous</a><a href="#journey">Next →</a></div></section><section id="journey" class="page" hidden><div class="eyebrow">03 · Customer experience</div>
+<h1>A payday task becomes one request with clear safeguards.</h1>
+<p class="intro">An assistant can reduce manual work while the customer sets the boundaries. This example illustrates a possible experience.</p>
+<div class="visual">
+  <h2>Two ways to move spare cash</h2>
+  <div class="rowlabel">Typical manual journey</div>
+  <div class="steps">
+    <div class="step"><b>Open app</b><small>Find accounts</small></div>
+    <div class="step"><b>Check balance</b><small>Review bills</small></div>
+    <div class="step"><b>Calculate surplus</b><small>Choose an amount</small></div>
+    <div class="step"><b>Transfer</b><small>Confirm details</small></div>
+  </div>
+  <div class="rowlabel">With an assistant</div>
+  <div class="steps">
+    <div class="step highlight"><b>Ask</b><small>“Move spare cash to savings.”</small></div>
+    <div class="step"><b>Set limits</b><small>Approve the rules</small></div>
+    <div class="step"><b>Bank checks</b><small>Verify the limits</small></div>
+    <div class="step"><b>Get receipt</b><small>See the result</small></div>
+  </div>
+  <div class="band">Example result: £120 moved to savings within the agreed limits.</div>
+  <div class="tile" style="margin-top:14px"><strong>Customer permission</strong><span class="sub">Keep at least £500 in checking · Transfer only to my savings · Ask again outside these limits</span></div>
+</div>
+<div class="impacts"><div><b>Value</b>Less manual checking and navigation.</div><div><b>Risk</b>Incorrect assumptions could move money too early.</div><div><b>Action</b>Make limits, exceptions and receipts easy to understand.</div></div>
+<div class="decision"><b>Decision to make</b><p>Which actions can run within agreed limits, and which require fresh approval?</p></div>
+<a class="detail" href="agentbank-technical-briefing.html?ex=3">Explore technical details ↗</a><div class="foot"><a href="#relationship">← Previous</a><a href="#relationship">Next →</a></div></section></main><script>
 const pages=[...document.querySelectorAll('.page')], tabs=[...document.querySelectorAll('[data-tab]')];
 function show(){let id=location.hash.slice(1);if(!pages.some(p=>p.id===id))id=pages[0].id;pages.forEach(p=>p.hidden=p.id!==id);tabs.forEach(t=>{if(t.dataset.tab===id)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});}
 window.addEventListener('hashchange',show);show();
