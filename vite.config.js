@@ -8,6 +8,7 @@ export default defineConfig({
       input: {
         main: 'index.html',
         executive: 'agentbank-executive-visuals.html',
+        technical: 'agentbank-technical-briefing.html',
       },
     },
   },
