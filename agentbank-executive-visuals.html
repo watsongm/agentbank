@@ -1,1033 +1,647 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Executive briefing · agentBANK</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>agentBANK · Who can move the money?</title>
     <style>
-      :root {
-        --bg: #f8fafc;
-        --surface: #ffffff;
-        --cream: #f1f5f9;
-        --ink: #0b1120;
-        --ink-2: #334155;
-        --mid: #64748b;
-        --line: #e2e8f0;
-        --line-strong: #cbd5e1;
-        --accent: #2563eb;
-        --accent-dark: #1d4ed8;
-        --accent-soft: #eff6ff;
-        --accent-border: #bfdbfe;
-        --gold: #2563eb;
-        --mono:
-          "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-        --sans:
-          "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-          sans-serif;
-        --display:
-          "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont,
-          sans-serif;
-      }
-      .nav-mark {
-        width: 30px;
-        height: 30px;
-        border-radius: 7px;
-        background: var(--ink);
-        color: #fff;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-family: var(--mono);
-        font-size: 12px;
-        font-weight: 600;
-        letter-spacing: -0.03em;
-      }
-      .nav-mark span {
-        color: #60a5fa;
-      }
-      .nav-logo {
-        font-family: var(--display);
-        font-size: 17px;
-        font-weight: 700;
-        color: var(--ink);
-        letter-spacing: -0.025em;
-      }
-      .nav-logo span {
-        color: var(--accent);
-      }
       * {
         box-sizing: border-box;
       }
       body {
         margin: 0;
-        color: var(--ink);
-        background: var(--bg);
-        font: 15px/1.5 var(--sans);
-      }
-      a {
-        color: var(--accent-dark);
-        text-decoration: none;
-      }
-      a:hover {
-        text-decoration: underline;
-      }
-      button,
-      select {
-        font: inherit;
-        color: inherit;
-        background: white;
-        border: 1px solid var(--line-strong);
-        border-radius: 9px;
-        padding: 10px 14px;
-        cursor: pointer;
-      }
-      button:hover,
-      select:hover {
-        border-color: var(--accent);
-      }
-      :focus-visible {
-        outline: 3px solid var(--accent);
-        outline-offset: 3px;
-      }
-      button[aria-pressed="true"],
-      .primary {
-        background: var(--accent);
-        border-color: var(--accent);
-        color: white;
+        background: #f3f6fb;
+        color: #112948;
+        font:
+          17px/1.45 system-ui,
+          sans-serif;
       }
       header {
-        background: white;
-        border-bottom: 1px solid var(--line);
+        background: #102744;
+        color: white;
       }
+      .wrap,
+      main {
+        width: min(1120px, 92%);
+        margin: auto;
+      }
+      .wrap,
+      footer,
       .row,
       nav,
-      .brand,
-      footer,
-      .controls {
+      .flow,
+      .tabs {
         display: flex;
         align-items: center;
         gap: 12px;
-        flex-wrap: wrap;
       }
-      .row,
-      main {
-        width: min(1200px, 94%);
-        margin: auto;
-      }
+      .wrap,
+      footer,
       .row {
-        min-height: 66px;
         justify-content: space-between;
-        padding: 10px 0;
+      }
+      .wrap {
+        padding: 16px 0;
+        font-size: 14px;
+      }
+      a {
+        color: #1455bc;
+        text-underline-offset: 4px;
       }
       .brand {
-        gap: 8px;
+        color: white;
+        font-size: 22px;
+        font-weight: 750;
+        text-decoration: none;
+        letter-spacing: -1px;
+      }
+      .brand span {
+        color: #76e7cd;
       }
       nav {
-        gap: 4px;
-        font-size: 13px;
+        padding: 18px 0;
+        gap: 5px;
       }
       nav a {
-        padding: 9px;
-        color: var(--ink-2);
+        flex: 1;
+        text-decoration: none;
+        border-bottom: 4px solid #d2dce9;
+        padding: 8px;
+        color: #45607b;
+        font-size: 15px;
+        font-weight: 650;
       }
       nav a[aria-current] {
-        color: var(--accent-dark);
-        background: var(--accent-soft);
-        border-radius: 8px;
-        font-weight: 600;
-      }
-      main {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        min-height: calc(100svh - 67px);
-        padding: 24px 0;
-        gap: 18px;
-      }
-      small,
-      .label {
-        font: 600 12px/1.5 var(--mono);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        color: var(--accent-dark);
-      }
-      h1,
-      h2,
-      p {
-        margin: 0;
+        color: #1455bc;
+        border-color: currentColor;
       }
       h1 {
-        font: 800 clamp(26px, 3.2vw, 46px)/1.14 var(--display);
-        letter-spacing: -0.04em;
-        margin: 8px 0;
+        font-size: clamp(30px, 4vw, 50px);
+        line-height: 1.1;
+        letter-spacing: -0.045em;
+        margin: 8px 0 14px;
         text-wrap: balance;
       }
       p {
-        color: var(--ink-2);
+        margin: 8px 0 16px;
       }
-      .stage {
-        border: 1px solid var(--line);
-        border-radius: 20px;
+      .lead {
+        font-size: clamp(18px, 2vw, 21px);
+        max-width: 88ch;
+        color: #405670;
+      }
+      figure {
+        margin: 22px 0 15px;
+        padding: clamp(16px, 3vw, 34px);
         background: white;
-        padding: clamp(14px, 2vw, 28px);
-        box-shadow: 0 8px 26px #0b112006;
+        border: 1px solid #d6e0ee;
+        border-radius: 18px;
+        box-shadow: 0 6px 20px #17376308;
       }
-      .controls {
-        justify-content: center;
-        gap: 8px;
-        font-size: 14px;
+      .flow > *:not(.arrow) {
+        flex: 1;
+        min-width: 0;
       }
-      .network {
-        position: relative;
-        display: grid;
-        grid-template-columns: 28% 26% 28%;
-        justify-content: space-between;
-        align-items: center;
-        min-height: 260px;
-        background: radial-gradient(var(--line) 0.9px, transparent 1px)
-          center/18px 18px;
+      .tile,
+      .result {
+        padding: 20px;
+        background: #edf3fc;
+        border-radius: 12px;
+      }
+      .tile b,
+      .result b {
+        display: block;
+        font-size: clamp(20px, 2vw, 26px);
+        line-height: 1.2;
+        margin: 8px 0;
+      }
+      small {
+        font-size: 13px;
+        font-weight: 750;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .arrow {
+        font-size: 30px;
+        color: #1455bc;
+      }
+      .dark,
+      button[aria-pressed="true"],
+      button.primary {
+        background: #123456;
+        color: white;
+      }
+      .good {
+        background: #d5f7ef;
+        color: #07584d;
+      }
+      .stop {
+        background: #fff0d9;
+        color: #833800;
+      }
+      .result {
+        margin-top: 16px;
+      }
+      button {
+        font: inherit;
+        font-weight: 600;
+        color: #153d75;
+        background: #edf3fc;
+        border: 0;
+        border-radius: 9px;
+        padding: 10px 16px;
+        cursor: pointer;
+      }
+      button:hover {
+        box-shadow: inset 0 0 0 2px #5091cc;
+      }
+      .tabs {
+        flex-wrap: wrap;
+        margin-bottom: 22px;
+      }
+      input {
+        width: 100%;
+        accent-color: #165acb;
+        height: 30px;
         margin: 10px 0;
       }
-      .network.two {
-        grid-template-columns: 36% 36%;
-      }
-      .stack {
-        display: grid;
-        gap: 12px;
-        z-index: 1;
-      }
-      .node {
+      .bar {
+        height: 46px;
+        border-radius: 8px;
+        overflow: hidden;
         display: flex;
-        align-items: center;
-        gap: 12px;
-        background: white;
-        border: 1px solid var(--line-strong);
-        border-radius: 14px;
-        padding: 14px;
-        text-align: left;
-        font-weight: 600;
+        background: #dbe7f7;
       }
-      .node svg {
-        width: 27px;
-        flex: none;
-        color: var(--accent);
+      .bar i {
+        background: #123456;
       }
-      .node span {
-        display: block;
-        color: var(--ink-2);
-        font-size: 13px;
-        font-weight: 400;
+      .bar i + i {
+        background: #169681;
       }
-      .node.active {
-        background: var(--accent-soft);
-        border-color: var(--accent);
-        color: var(--accent-dark);
+      .big {
+        font-size: clamp(32px, 4vw, 50px);
+        font-weight: 720;
+        letter-spacing: -0.05em;
+        font-variant-numeric: tabular-nums;
       }
-      .hub {
-        background: var(--ink);
-        color: white;
-        flex-direction: column;
-        text-align: center;
-        padding: 24px 8px;
+      .line {
+        padding: 12px 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 16px;
+        border-bottom: 1px solid #d6e0ee;
       }
-      .hub svg,
-      .hub span,
-      .node[aria-pressed="true"] svg {
-        color: var(--accent-border);
-      }
-      .wires {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        pointer-events: none;
-      }
-      .pulse {
-        stroke-dasharray: 5 22;
-        animation: flow 1.6s linear 2;
-      }
-      @keyframes flow {
-        to {
-          stroke-dashoffset: -81;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .pulse {
-          display: none;
-        }
-      }
-      .caption {
-        text-align: center;
-        color: var(--ink-2);
-        margin-top: 14px;
+      .line b {
+        color: #1257ad;
       }
       footer {
-        border-top: 1px solid var(--line);
-        padding-top: 16px;
+        border-top: 1px solid #cbd7e5;
+        padding: 18px 0;
+        margin-top: 24px;
       }
-      footer strong {
-        flex: 1;
-        min-width: 210px;
-        font: 700 17px/1.45 var(--display);
-      }
-      footer a,
-      summary,
-      .row button {
-        font-size: 13px;
+      details {
+        margin-bottom: 30px;
+        font-size: 15px;
       }
       summary {
         cursor: pointer;
-        color: var(--accent-dark);
-        width: fit-content;
+        font-weight: 650;
       }
-      details p {
-        max-width: 80ch;
-        padding-top: 8px;
+      [hidden] {
+        display: none;
       }
-      .phones,
-      .portfolio,
-      .strategy {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: clamp(18px, 4vw, 60px);
-        align-items: center;
-      }
-      .phones {
-        max-width: 790px;
-        margin: 16px auto 0;
-      }
-      .phone {
-        border: 5px solid var(--ink);
-        border-radius: 28px;
-        padding: 18px;
-        min-height: 240px;
-        background: var(--bg);
-        display: grid;
-        gap: 12px;
-        align-content: start;
-      }
-      .bubble {
-        background: var(--accent);
-        color: white;
-        padding: 10px 14px;
-        border-radius: 16px 16px 2px 16px;
-        margin-left: 15%;
-      }
-      .reply {
-        background: white;
-        border: 1px solid var(--line);
-        border-radius: 16px 16px 16px 2px;
-        padding: 12px;
-        margin-right: 12%;
-      }
-      .money {
-        font: 800 32px var(--display);
-        letter-spacing: -0.04em;
-      }
-      .ledger {
-        display: flex;
-        justify-content: space-between;
-        gap: 8px;
-        flex-wrap: wrap;
-      }
-      input {
-        accent-color: var(--accent);
-        max-width: 100%;
-      }
-      .matrix {
-        display: grid;
-        grid-template-columns: auto 1fr 1fr;
-        gap: 6px;
-        text-align: center;
-        align-items: stretch;
-      }
-      .axis {
-        writing-mode: vertical-rl;
-        transform: rotate(180deg);
-        grid-row: 1/3;
-        align-self: center;
-      }
-      .matrix button {
-        min-height: 104px;
-        border-radius: 4px;
-        font-weight: 600;
-      }
-      .matrix button span {
-        display: block;
-        font-size: 13px;
-        font-weight: 400;
-        margin-top: 6px;
-      }
-      .matrix b,
-      .axis,
-      .plot b {
-        font-size: 12px;
-        font-weight: 500;
-      }
-      h2 {
-        font: 700 23px/1.25 var(--display);
-        letter-spacing: -0.03em;
-        margin: 8px 0;
-      }
-      aside p {
-        margin: 8px 0 14px;
-      }
-      .plot {
-        position: relative;
-        height: 260px;
-        margin: 10px 14px 34px 40px;
-        border-left: 2px solid var(--ink);
-        border-bottom: 2px solid var(--ink);
-        background:
-          linear-gradient(var(--accent-soft), var(--accent-soft)) top left/50%
-            50% no-repeat,
-          linear-gradient(
-            90deg,
-            transparent 49.8%,
-            var(--line) 50%,
-            transparent 50.2%
-          ),
-          linear-gradient(
-            transparent 49.7%,
-            var(--line) 50%,
-            transparent 50.3%
-          ),
-          var(--bg);
-      }
-      .plot b {
-        position: absolute;
-        bottom: -28px;
-        left: 50%;
-        transform: translateX(-50%);
-        white-space: nowrap;
-      }
-      .plot .vertical {
-        left: -24px;
-        bottom: 50%;
-        transform: translate(-50%, 50%) rotate(-90deg);
-      }
-      .plot .tick {
-        position: absolute;
-        font: 11px var(--mono);
-        color: var(--ink-2);
-      }
-      .plot .vertical {
-        left: -32px;
-      }
-      .plot b:not(.vertical) {
-        bottom: -38px;
-      }
-      .plot {
-        margin-bottom: 46px;
-      }
-      .plot .empty {
-        position: absolute;
-        inset: 0;
-        display: grid;
-        place-items: center;
-        color: var(--ink-2);
-        font-size: 13px;
-      }
-      .plot .empty span {
-        padding: 8px;
-        background: white;
-        border-radius: 6px;
-      }
-      .dot {
-        position: absolute;
-        transform: translate(-50%, 50%);
-        border-radius: 100%;
-        width: 34px;
-        height: 34px;
-        padding: 0;
-        font-weight: 700;
-      }
-      .scores {
-        display: grid;
-        grid-template-columns: 1fr auto auto;
-        align-items: center;
-        gap: 12px 6px;
-        font-size: 14px;
-      }
-      .scores select {
-        padding: 8px 4px;
-        max-width: 100%;
-      }
-      .scores button {
-        text-align: left;
-        padding: 8px;
-        border-color: transparent;
-      }
-      @media (max-width: 900px) {
-        .row nav {
-          order: 3;
-          width: 100%;
-          justify-content: center;
+      @media (min-width: 1000px) and (max-height: 850px) {
+        body {
+          font-size: 16px;
         }
-        nav a {
-          padding: 6px;
-        }
-        .portfolio,
-        .strategy {
-          grid-template-columns: 1fr;
-        }
-        .node {
-          flex-direction: column;
-          gap: 5px;
-          text-align: center;
-          padding: 10px 5px;
-          font-size: 14px;
-        }
-      }
-      @media (max-width: 620px) {
-        main {
-          gap: 14px;
-          padding: 16px 0;
+        .wrap {
+          padding: 8px 0;
         }
         nav {
+          padding: 8px 0;
+        }
+        h1 {
+          font-size: 36px;
+        }
+        .lead {
+          font-size: 18px;
+        }
+        figure {
+          padding: 18px;
+          margin: 12px 0;
+        }
+        .tile,
+        .result {
+          padding: 14px;
+        }
+        .tile b,
+        .result b {
+          font-size: 21px;
+        }
+        .line {
+          padding: 8px 0;
+        }
+        footer {
+          margin-top: 10px;
+          padding: 10px 0;
+        }
+        .tabs {
+          margin-bottom: 12px;
+        }
+      }
+      @media (max-width: 740px) {
+        body {
+          font-size: 16px;
+        }
+        nav {
+          align-items: stretch;
+          gap: 3px;
+        }
+        nav a {
           font-size: 12px;
+          padding: 4px 0;
+          text-align: center;
         }
-        .network,
-        .network.two {
-          grid-template-columns: 100%;
-          gap: 48px;
-          margin-top: 20px;
+        nav a span {
+          display: block;
         }
-        .network .stack {
-          grid-template-columns: repeat(auto-fit, minmax(78px, 1fr));
+        .flow {
+          flex-direction: column;
+          align-items: stretch;
           gap: 6px;
         }
-
-        .network.two {
-          grid-template-columns: 39% 39%;
-          gap: 0;
+        .arrow {
+          transform: rotate(90deg);
+          align-self: center;
+          line-height: 1;
         }
-        .two .stack {
+        .tile,
+        .result {
+          padding: 14px;
+        }
+        .line {
           grid-template-columns: 1fr;
+          gap: 4px;
         }
-        .node {
+        .tabs {
+          gap: 6px;
+        }
+        button {
+          padding: 10px;
+          font-size: 15px;
+        }
+        .wrap {
           font-size: 12px;
-          overflow-wrap: anywhere;
         }
-        .node span {
-          font-size: 12px;
-        }
-        .hub {
-          margin: auto;
-          width: 75%;
-        }
-        .phones {
-          grid-template-columns: 1fr;
-        }
-        footer strong {
-          min-width: 100%;
+        footer {
+          flex-wrap: wrap;
         }
         footer a {
-          margin-right: auto;
+          order: 3;
+          width: 100%;
         }
-        .controls button,
-        .matrix button {
-          padding: 9px;
-          font-size: 13px;
+      }
+      @media print {
+        section[hidden] {
+          display: block;
         }
-        .scores {
-          font-size: 12px;
+        section {
+          break-after: page;
         }
-        .scores button {
-          padding: 6px 0;
+        nav,
+        footer,
+        header {
+          display: none;
+        }
+        body {
+          print-color-adjust: exact;
         }
       }
     </style>
   </head>
   <body>
     <header>
-      <div class="row">
-        <a class="brand" href="./index.html" aria-label="Back to agentBANK"
-          ><div class="nav-mark">A<span>B</span></div>
-          <div class="nav-logo">agent<span>BANK</span></div></a
-        >
-        <nav aria-label="Exhibits"></nav>
-        <button id="full">Full screen</button>
+      <div class="wrap">
+        <a class="brand" href="./index.html">agent<span>BANK</span></a>
+        <span>Executive briefing · Simulation</span
+        ><button id="full" hidden>Full screen</button>
       </div>
     </header>
     <main>
-      <div>
-        <small id="chapter"></small>
-        <h1></h1>
-        <p id="intro"></p>
-      </div>
-      <div class="stage" id="stage"></div>
-      <details>
-        <summary>What to watch</summary>
-        <p id="risk"></p>
-      </details>
+      <nav aria-label="Exhibits">
+        <a href="#relationship"><span>01</span> Purpose</a
+        ><a href="#capabilities"><span>02</span> Tools</a
+        ><a href="#journey"><span>03</span> Amount</a
+        ><a href="#position"><span>04</span> Access</a
+        ><a href="#opportunities"><span>05</span> Pilot</a>
+      </nav>
+      <section>
+        <h1 tabindex="-1">Who can move the money?</h1>
+        <p class="lead">
+          A customer wants help saving. An assistant can work out an amount, but
+          the bank needs a specific instruction and permission to act.
+        </p>
+        <figure>
+          <div class="flow">
+            <div class="tile">
+              <small>Customer</small><b>“Keep £500 here.”</b>Move the rest to my
+              savings.
+            </div>
+            <span class="arrow" aria-hidden="true">→</span>
+            <div class="tile dark">
+              <small>Assistant</small><b>Propose £150</b>Read £650 available and
+              subtract the £500 reserve.
+            </div>
+            <span class="arrow" aria-hidden="true">→</span>
+            <div class="tile good">
+              <small>Bank</small><b>Check permission</b>Can this assistant
+              submit a payment or only read the balance?
+            </div>
+          </div>
+          <div class="result">
+            <b>What agentBANK demonstrates</b>A reference bank gives assistants
+            a set of banking tools. A developer can test a transfer and a
+            refusal without moving real money.
+          </div>
+        </figure>
+        <p>
+          This interactive example uses fictional accounts. It makes no bank
+          calls. The assistant’s reasoning is illustrative.
+        </p>
+      </section>
+      <section hidden>
+        <h1 tabindex="-1">One banking tool can serve several goals</h1>
+        <p class="lead">
+          Choose a customer request. Watch which steps stay the same and where
+          the bank needs payment permission.
+        </p>
+        <figure>
+          <div class="tabs" id="goals">
+            <button aria-pressed="true">Check my balance</button
+            ><button aria-pressed="false">Calculate spare cash</button
+            ><button aria-pressed="false">Move spare cash</button>
+          </div>
+          <div class="flow" aria-live="polite">
+            <div class="tile dark">
+              <small>Bank tool</small><b>Read balance</b>Return £650 available.
+            </div>
+            <span class="arrow" aria-hidden="true">→</span>
+            <div class="tile">
+              <small>Assistant</small><b><span id="plan"></span></b
+              ><span id="math"></span>
+            </div>
+            <span class="arrow" aria-hidden="true">→</span>
+            <div class="tile good">
+              <small>Bank tool</small><b><span id="action"></span></b
+              ><span id="detail"></span>
+            </div>
+          </div>
+        </figure>
+        <p>
+          The same balance check supports all three requests. The assistant
+          supplies the savings rule. The bank supplies the account and payment
+          services.
+        </p>
+      </section>
+      <section hidden>
+        <h1 tabindex="-1">How much could the assistant propose?</h1>
+        <p class="lead">
+          Change the available balance. The customer wants to keep £500 in the
+          current account and save any excess once.
+        </p>
+        <figure>
+          <div class="row">
+            <label for="cash">Available balance</label
+            ><output class="big" id="amount" for="cash"></output>
+          </div>
+          <input
+            id="cash"
+            type="range"
+            min="0"
+            max="1000"
+            step="10"
+            value="650"
+          />
+          <div class="bar" aria-hidden="true">
+            <i id="keep"></i><i id="move"></i>
+          </div>
+          <div class="row">
+            <span>£0</span><span>£500 target</span><span>£1,000</span>
+          </div>
+          <div class="flow result" aria-live="polite">
+            <div class="tile dark">
+              <small>Left in account</small><b><span id="left"></span></b>Up to
+              the £500 target
+            </div>
+            <div class="tile good">
+              <small>Proposed transfer</small><b><span id="save"></span></b>Only
+              the amount above £500
+            </div>
+          </div>
+        </figure>
+        <p>
+          This simple rule ignores upcoming bills. A real assistant would need
+          to check commitments before suggesting that the money is spare.
+        </p>
+      </section>
+      <section hidden>
+        <h1 tabindex="-1">Permission changes the outcome</h1>
+        <p class="lead">
+          Return to the £650 example. Keep the same £150 instruction and change
+          only the access granted to the assistant.
+        </p>
+        <figure>
+          <div class="tabs" id="access">
+            <button aria-pressed="true">Balance access only</button
+            ><button aria-pressed="false">Balance + payment access</button>
+          </div>
+          <div class="flow">
+            <div class="tile dark">
+              <small>Request</small><b>Move £150</b>Current account → savings
+            </div>
+            <span class="arrow" aria-hidden="true">→</span>
+            <div class="tile">
+              <small>Bank check</small><b><span id="gate"></span></b>Payment
+              permission required.
+            </div>
+            <span class="arrow" aria-hidden="true">→</span>
+            <div id="outcome" aria-live="polite" class="tile"></div>
+          </div>
+          <div id="ledger" class="result"></div>
+        </figure>
+        <p>
+          The example assumes two active internal accounts and enough funds. The
+          default demo credential grants all permissions. Testing a refusal
+          requires a restricted credential.
+        </p>
+      </section>
+      <section hidden>
+        <h1 tabindex="-1">Start with advice the customer can check</h1>
+        <p class="lead">
+          Proposed first pilot — show a savings suggestion and let the customer
+          decide. Use the following tests before expanding access.
+        </p>
+        <figure>
+          <div class="line">
+            <b>01 · Suggest</b
+            ><span>Show the balance, reserve and calculation.</span
+            ><span
+              >Test whether customers can explain the amount and spot a missing
+              bill.</span
+            >
+          </div>
+          <div class="line">
+            <b>02 · Confirm once</b
+            ><span>Show the destination and amount before sending.</span
+            ><span
+              >Stop if a refusal still moves money or a retry creates a second
+              debit.</span
+            >
+          </div>
+          <div class="line">
+            <b>03 · Repeat later</b
+            ><span>Agree limits, timing and how to cancel.</span
+            ><span
+              >Keep automation off until customers can revoke access and the
+              bank enforces limits.</span
+            >
+          </div>
+          <div class="result good">
+            <b>Decision for the pilot</b>Approve a read-only trial with sample
+            data. Measure understanding and incorrect suggestions before
+            considering payment access.
+          </div>
+        </figure>
+        <p>
+          The project models individual payments. A live recurring savings
+          service, customer approval journey and regulatory readiness remain
+          separate work.
+        </p>
+      </section>
       <footer>
-        <strong id="question"></strong><a id="technical">Technical details ↗</a
-        ><button id="prev" aria-label="Previous exhibit">←</button
-        ><button class="primary" id="next">Next →</button>
+        <button id="back">← Back</button><a id="tech">Technical exhibit ↗</a
+        ><button id="next" class="primary">Next →</button>
       </footer>
+      <details>
+        <summary>Research and project evidence</summary>
+        <p>
+          The
+          <a
+            href="https://www.fca.org.uk/consumers/account-information-payment-initiation-services"
+            >Financial Conduct Authority</a
+          >
+          distinguishes account information from payment initiation and explains
+          consent. The
+          <a
+            href="https://modelcontextprotocol.io/specification/2025-11-25/server/tools"
+            >Model Context Protocol specification</a
+          >
+          recommends giving people a way to refuse tool calls.
+          <a
+            href="https://www.openbanking.org.uk/variable-recurring-payments-vrps/"
+            >Open Banking Limited</a
+          >
+          describes automatic transfers between a customer’s own accounts. These
+          sources inform the proposed pilot. They do not certify this
+          implementation.
+        </p>
+        <p>
+          In the repository, see mcp-server/index.js for the tools,
+          backend/src/server.ts for permission checks and
+          backend/src/domains/payments/service.ts for internal transfers and
+          repeat requests.
+        </p>
+      </details>
     </main>
     <script>
-      const $ = (s) => document.querySelector(s);
-      const pages = [
-        [
-          "relationship",
-          "Customer relationship",
-          "Who owns the conversation?",
-          "A personal assistant can handle the request. The bank still checks permission and moves the money.",
-          "Which services should assistants be able to access?",
-          "Customers may lose sight of the bank behind the assistant. Require clear provider identification and a bank-issued receipt.",
-          relationship,
-        ],
-        [
-          "capabilities",
-          "Product reuse",
-          "Four customer goals draw on three bank capabilities.",
-          "Choose a goal to see which capabilities it uses. Each connection represents a service the bank could standardise.",
-          "Which capabilities should we standardise first?",
-          "A shared service can spread errors across products. Assign an owner and test each journey before widening access.",
-          capabilities,
-        ],
-        [
-          "journey",
-          "Payday",
-          "“Save what’s left after bills. Keep £500 in my account.”",
-          "Compare a manual transfer with an assistant acting under a standing instruction. All amounts are illustrative.",
-          "When should the bank ask for fresh approval?",
-          "A missed bill can make the surplus look larger than it is. Pause if bill data is incomplete or the destination changes.",
-          journey,
-        ],
-        [
-          "position",
-          "Strategy",
-          "Can customers choose the bank inside another assistant?",
-          "Choose a position to explore how the bank could strengthen its role. These are possible scenarios, not forecasts.",
-          "Where should we build our own experience or partner?",
-          "Measure whether customers recognise their bank and know where to resolve a problem. Partner reach alone cannot answer either question.",
-          strategy,
-        ],
-        [
-          "opportunities",
-          "Pilots",
-          "Which opportunities justify a pilot?",
-          "Rate each idea from 1 to 5. Higher value and lower effort put a candidate nearer the top left. Ratings stay in this session.",
-          "Which two ideas should enter discovery?",
-          "Validate customer demand, cost and control requirements before committing. Agree a success measure and a reason to stop for each pilot.",
-          portfolio,
-        ],
-      ];
-      let index = 0;
-      $("nav").innerHTML = pages
-        .map(([id, name], i) => `<a href="#${id}">0${i + 1} ${name}</a>`)
-        .join("");
-      const icons = {
-        person:
-          "M16 7a4 4 0 1 1-8 0a4 4 0 1 1 8 0M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2",
-        assistant:
-          "M12 2Q12 12 22 12Q12 12 12 22Q12 12 2 12Q12 12 12 2M19 2v5M16.5 4.5h5",
-        bank: "M2 9L12 3L22 9ZM5 12v6M12 12v6M19 12v6M2 21h20",
-        plane: "M2 14L22 3L14 22L11 15ZM11 15L22 3",
-        card: "M2 5h20v14H2ZM2 10h20M6 15h4",
-        check: "M12 2L21 6V11Q21 18 12 22Q3 18 3 11V6ZM8 12l3 3 5-6",
-        move: "M2 7h19l-4-4M22 17H3l4 4",
-        info: "M2 12Q12-3 22 12Q12 27 2 12ZM15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0",
-        chart: "M3 3v18h18M7 16l5-6 3 3 6-8",
-      };
-      const icon = (k) =>
-        `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[k]}"/></svg>`;
-      const stage = $("#stage");
-      function network(columns, links, caption) {
-        stage.innerHTML = `<div class="network ${columns.length === 2 ? "two" : ""}"><svg class="wires" aria-hidden="true"></svg>${columns.map((nodes) => `<div class="stack">${nodes.join("")}</div>`).join("")}</div><div class="caption" aria-live="polite">${caption}</div>`;
-        const svg = $(".wires"),
-          nodes = [...stage.querySelectorAll(".node")];
-        function draw() {
-          const box = svg.getBoundingClientRect(),
-            mobile =
-              columns.length === 3 && matchMedia("(max-width:620px)").matches;
-          svg.innerHTML = links
-            .map(([from, to, on]) => {
-              const a = nodes[from].getBoundingClientRect(),
-                b = nodes[to].getBoundingClientRect();
-              const x = a.left - box.left + a.width * (mobile ? 0.5 : 1),
-                y = a.top - box.top + a.height * (mobile ? 1 : 0.5);
-              const u = b.left - box.left + (mobile ? b.width / 2 : 0),
-                v = b.top - box.top + (mobile ? 0 : b.height / 2);
-              const m = (x + u) / 2,
-                n = (y + v) / 2;
-              const d = mobile
-                ? `M${x} ${y} C${x} ${n} ${u} ${n} ${u} ${v}`
-                : `M${x} ${y} C${m} ${y} ${m} ${v} ${u} ${v}`;
-              return (
-                `<path d="${d}" fill="none" stroke="var(--${on ? "accent" : "line"})" stroke-width="${on ? 3 : 1.5}"/>` +
-                (on
-                  ? `<path class="pulse" d="${d}" fill="none" stroke="white" stroke-width="2"/>`
-                  : "")
-              );
-            })
-            .join("");
-        }
-        observer.disconnect();
-        observer = new ResizeObserver(draw);
-        observer.observe(svg);
-        nodes.forEach((node) => observer.observe(node));
-        draw();
-      }
-      let observer = new ResizeObserver(() => {});
-      const node = (key, title, sub = "", cls = "") =>
-        `<div class="node ${cls}">${icon(key)}<div>${title}<span>${sub}</span></div></div>`;
-      function buttons(labels, selected, fn) {
-        const group = document.createElement("div");
-        group.className = "controls";
-        labels.forEach((label, i) => {
-          const button = document.createElement("button");
-          button.textContent = label;
-          button.setAttribute("aria-pressed", i === selected);
-          button.onclick = () => {
-            fn(i);
-            $(".controls").children[i].focus({ preventScroll: true });
-          };
-          group.append(button);
+      const el = (id) => document.getElementById(id);
+      const links = [...document.querySelectorAll("nav a")];
+      const sections = [...document.querySelectorAll("section")];
+      let current;
+      function show(event) {
+        current = Math.max(
+          0,
+          links.findIndex((link) => link.hash === location.hash),
+        );
+        sections.forEach((section, i) => {
+          section.hidden = i !== current;
+          if (i === current) links[i].setAttribute("aria-current", "step");
+          else links[i].removeAttribute("aria-current");
         });
-        stage.prepend(group);
-      }
-      function relationship(i = 0) {
-        const travel = i === 1;
-        network(
-          [
-            [
-              node(
-                "person",
-                "Customer",
-                travel
-                  ? "“Rebook my flight.”"
-                  : "“Move spare cash to savings.”",
-              ),
-            ],
-            [
-              node(
-                "assistant",
-                "Personal assistant",
-                travel ? "Requests a new fare" : "Requests a transfer",
-                "hub",
-              ),
-            ],
-            [
-              node(
-                "bank",
-                "Bank",
-                travel ? "Authorises payment" : "Checks limits and transfers",
-                "active",
-              ),
-              node(
-                "plane",
-                "Travel provider",
-                travel ? "Offers a replacement flight" : "No access needed",
-                travel ? "active" : "",
-              ),
-            ],
-          ],
-          [
-            [1, 3, travel],
-            [0, 1, true],
-            [1, 2, true],
-          ],
-          travel
-            ? "The airline quotes a fare. The customer approves the new cost before the bank pays."
-            : "Only the bank needs financial access. The customer receives a transfer receipt.",
-        );
-        buttons(["Payday", "Flight cancelled"], i, relationship);
-      }
-      function capabilities(i = 0) {
-        const goals = [
-          "Save spare cash",
-          "Explore borrowing",
-          "Freeze a card",
-          "Invest surplus",
-        ];
-        const services = [
-          "Read account data",
-          "Check permission and eligibility",
-          "Execute an action",
-        ];
-        const routes = [
-          [0, 1, 2],
-          [0, 1],
-          [1, 2],
-          [0, 1, 2],
-        ];
-        const descriptions = [
-          "Read the balance, check the savings rule and transfer the surplus.",
-          "Review finances and check eligibility. No loan is issued.",
-          "Verify the cardholder and freeze the selected card. No balance is needed.",
-          "Read holdings, verify approval and submit the order.",
-        ];
-        const links = routes
-          .flatMap((row, j) => row.map((k) => [j, k + 4, j === i]))
-          .sort((a, b) => a[2] - b[2]);
-        network(
-          [
-            goals.map(
-              (g, j) =>
-                `<button class="node" aria-pressed="${i === j}">${icon(["move", "bank", "card", "chart"][j])}${g}</button>`,
-            ),
-            services.map((s, j) =>
-              node(
-                ["info", "check", "move"][j],
-                s,
-                "",
-                routes[i].includes(j) ? "active" : "",
-              ),
-            ),
-          ],
-          links,
-          descriptions[i],
-        );
-        stage.querySelectorAll("button").forEach(
-          (b, j) =>
-            (b.onclick = () => {
-              capabilities(j);
-              stage
-                .querySelectorAll("button")
-                [j].focus({ preventScroll: true });
-            }),
-        );
-      }
-      let balance = 620;
-      function journey(step = 2) {
-        stage.innerHTML = `<div class="phones">
-<div class="phone"><small>Bank app · Manual</small><div id="manual"></div></div>
-<div class="phone"><small>Assistant · Standing rule</small><div class="bubble">Keep £500. Move the rest to my savings.</div><div class="reply" id="answer" aria-live="polite"></div></div>
-</div>
-<div class="controls" style="margin-top:18px"><label for="cash">Balance after bills</label><input id="cash" type="range" min="400" max="800" step="10" value="${balance}"><output for="cash"></output></div>`;
-        buttons(
-          ["1 · Review", "2 · Check limits", "3 · Result"],
-          step,
-          journey,
-        );
-        function update() {
-          balance = Number($("#cash").value);
-          const amount = Math.max(0, balance - 500);
-          $("output").textContent = "£" + balance;
-          $("#manual").innerHTML =
-            `<div>${["Check upcoming bills", "Calculate the surplus", "Confirm the amount"][step]}</div><div class="money">£${step ? amount : balance}</div><p>${["Available after bills. Decide how much to keep.", balance > 500 ? "Subtract £500 from £" + balance + "." : "There is no surplus.", amount ? "Transfer to savings and check the receipt." : "Skip this transfer."][step]}</p>`;
-          $("#answer").textContent = [
-            "I checked your upcoming bills. You have £" +
-              balance +
-              " available.",
-            amount
-              ? "Your rule allows £" + amount + " to go to your own savings."
-              : "Your balance is at or below the £500 minimum.",
-            amount
-              ? "£" +
-                amount +
-                " moved to savings. £500 remains in your account."
-              : "Transfer paused. Your £" + balance + " balance is unchanged.",
-          ][step];
+        el("tech").href =
+          "agentbank-technical-briefing.html?exhibit=" + (current + 1);
+        el("next").textContent =
+          current === links.length - 1 ? "Restart ↻" : "Next →";
+        el("back").disabled = current === 0;
+        if (event) {
+          sections[current].querySelector("h1").focus({ preventScroll: true });
+          window.scrollTo(0, 0);
         }
-        $("#cash").oninput = update;
-        update();
       }
-      const positions = [
-        [
-          "Bank-led experience",
-          "Customers start in the bank app.",
-          "Build",
-          "Give customers a reason to return by automating routine tasks.",
-          "Offer the same approved services through named partners.",
-          1,
-        ],
-        [
-          "Trusted partner",
-          "Customers select their bank inside another assistant.",
-          "Partner",
-          "Show the bank’s name at approval and on each receipt.",
-          "Bring complex advice back into the bank app.",
-          0,
-        ],
-        [
-          "Occasional app use",
-          "Customers return only for exceptions.",
-          "Rebuild engagement",
-          "Use the app to set limits, review receipts and resolve problems.",
-          "Introduce a recurring payday journey in the app.",
-          0,
-        ],
-        [
-          "Interchangeable provider",
-          "An assistant picks the bank on price.",
-          "Differentiate",
-          "Make reliability and dispute handling visible at the point of choice.",
-          "Negotiate named placement and explicit customer choice.",
-          1,
-        ],
-      ];
-      function strategy(i = 1) {
-        const [name, description, action, plan, move, target] = positions[i];
-        stage.innerHTML = `<div class="strategy"><div class="matrix"><div class="axis">Weak → Strong bank relationship</div>${positions.map(([n, d], j) => `<button aria-pressed="${i === j}">${n}<span>${d}</span></button>`).join("")}<b style="grid-column:2">Bank channel</b><b>External assistant</b></div>
-<aside aria-live="polite"><small>${action}</small><h2>${name}</h2><p>${plan}</p><small>Possible next move</small><p>${move}</p><button id="move">→ ${positions[target][0]}</button></aside></div>`;
-        stage
-          .querySelectorAll(".matrix button")
-          .forEach((b, j) => (b.onclick = () => select(j)));
-        function select(j) {
-          strategy(j);
-          stage
-            .querySelectorAll(".matrix button")
-            [j].focus({ preventScroll: true });
-        }
-        $("#move").onclick = () => select(target);
-      }
-      const pilots = [
-        [
-          "Payday savings",
-          "Move surplus cash after bills.",
-          "Retained deposits",
-          "Minimum balance and transfer approval",
-        ],
-        [
-          "Travel disruption",
-          "Rebook and pay after cancellation.",
-          "Successful rebookings",
-          "Customer approval of new costs",
-        ],
-        [
-          "Subscription review",
-          "Identify recurring charges to cancel.",
-          "Confirmed savings",
-          "Confirmation before cancellation",
-        ],
-        [
-          "Expenses",
-          "Match card payments to receipts.",
-          "Time saved and report accuracy",
-          "Review before submission",
-        ],
-      ];
-      const ratings = pilots.map(() => [0, 0]);
-      function portfolio(i = 0) {
-        stage.innerHTML = `<div class="portfolio"><div><div class="plot"><b class="vertical">Business value →</b><b>Delivery effort →</b>${[1, 2, 3, 4, 5].map((n) => `<span class="tick" style="left:${n * 20 - 10}%;bottom:-16px;transform:translateX(-50%)">${n}</span><span class="tick" style="bottom:${n * 20 - 10}%;left:-14px;transform:translateY(50%)">${n}</span>`).join("")}<div id="points"></div></div><div class="caption" aria-live="polite" id="count"></div></div>
-<div><div class="scores"><small>Opportunity</small><small>Value</small><small>Effort</small>${pilots.map(([name], j) => `<button aria-pressed="${i === j}">${j + 1}. ${name}</button>` + ratings[j].map((score, k) => `<select aria-label="${name} ${k ? "effort" : "value"}">${["–", 1, 2, 3, 4, 5].map((v, l) => `<option value="${l}" ${l === score ? "selected" : ""}>${v}</option>`).join("")}</select>`).join("")).join("")}</div>
-<aside aria-live="polite"></aside></div></div>`;
-        const rows = stage.querySelectorAll(".scores button");
-        function paint() {
-          const groups = new Map();
-          ratings.forEach(([v, e], j) => {
-            if (!v || !e) return;
-            const key = v * 10 + e;
-            if (!groups.has(key)) groups.set(key, []);
-            groups.get(key).push(j);
-          });
-          const total = ratings.filter(([v, e]) => v && e).length;
-          $("#count").textContent = total
-            ? total + " of 4 rated · Select a point to review"
-            : "Set both ratings to plot an opportunity.";
-          $("#points").innerHTML = total
-            ? ""
-            : '<div class="empty"><span>No ratings yet</span></div>';
-          for (const ids of groups.values()) {
-            const [v, e] = ratings[ids[0]];
-            const point = document.createElement("button");
-            point.className = "dot";
-            point.setAttribute("aria-pressed", ids.includes(i));
-            point.style.left = 10 + (e - 1) * 20 + "%";
-            point.style.bottom = 10 + (v - 1) * 20 + "%";
-            point.textContent = ids.map((j) => j + 1).join(",");
-            point.style.width = ids.length > 1 ? "auto" : "34px";
-            point.style.fontSize = ids.length > 2 ? "11px" : "14px";
-            point.setAttribute(
-              "aria-label",
-              ids.map((j) => pilots[j][0]).join(", ") +
-                ", value " +
-                v +
-                ", effort " +
-                e,
-            );
-            point.onclick = () => {
-              select(ids[(ids.indexOf(i) + 1) % ids.length]);
-              rows[i].focus({ preventScroll: true });
-            };
-            $("#points").append(point);
-          }
-        }
-        function select(j) {
-          i = j;
-          rows.forEach((b, k) => b.setAttribute("aria-pressed", k === i));
-          const [name, task, measure, control] = pilots[i];
-          $("aside").innerHTML =
-            `<h2>${name}</h2><p>${task}</p><b>Measure</b> · ${measure}<br><b>Control</b> · ${control}`;
-          paint();
-        }
-        rows.forEach((b, j) => (b.onclick = () => select(j)));
-        stage.querySelectorAll("select").forEach(
-          (s, k) =>
-            (s.onchange = () => {
-              const j = Math.floor(k / 2);
-              ratings[j][k % 2] = Number(s.value);
-              select(j);
-            }),
-        );
-        select(i);
-      }
-      function show() {
-        observer.disconnect();
-        index = Math.max(
-          0,
-          pages.findIndex(([id]) => id === location.hash.slice(1)),
-        );
-        const [id, title, headline, intro, question, risk, render] =
-          pages[index];
-        document.title = title + " · agentBANK Executive Briefing";
-        document
-          .querySelectorAll("nav a")
-          .forEach((a, i) =>
-            i === index
-              ? a.setAttribute("aria-current", "page")
-              : a.removeAttribute("aria-current"),
-          );
-        $("#chapter").textContent =
-          "Executive briefing  /  0" + (index + 1) + " of 05  /  " + title;
-        $("h1").textContent = headline;
-        $("#intro").textContent = intro;
-        $("#risk").textContent = risk;
-        $("details").open = false;
-        $("#technical").href =
-          "agentbank-technical-briefing.html?exhibit=" + (index + 1);
-        $("#question").textContent = question;
-        $("#next").textContent = index === 4 ? "Restart ↻" : "Next →";
-        render();
-        window.scrollTo(0, 0);
-      }
-      function go(delta) {
-        location.hash = pages[(index + delta + pages.length) % pages.length][0];
-      }
-      $("#prev").onclick = () => go(-1);
-      $("#next").onclick = () => go(1);
-      $("#full").hidden = !document.fullscreenEnabled;
-      $("#full").onclick = () =>
+      window.onhashchange = show;
+      el("next").onclick = () =>
+        (location.hash = links[(current + 1) % links.length].hash);
+      el("back").onclick = () => (location.hash = links[current - 1].hash);
+      window.onkeydown = (e) => {
+        if (e.target.matches("input") || e.altKey || e.metaKey || e.ctrlKey)
+          return;
+        if (e.key === "ArrowRight") el("next").click();
+        if (e.key === "ArrowLeft") el("back").click();
+      };
+      el("full").hidden = !document.fullscreenEnabled;
+      el("full").onclick = () =>
         document.fullscreenElement
           ? document.exitFullscreen()
           : document.documentElement.requestFullscreen();
       document.onfullscreenchange = () =>
-        ($("#full").textContent = document.fullscreenElement
+        (el("full").textContent = document.fullscreenElement
           ? "Exit full screen"
           : "Full screen");
-      window.onkeydown = (e) => {
-        if (
-          e.target.matches("input,select") ||
-          e.altKey ||
-          e.metaKey ||
-          e.ctrlKey
-        )
-          return;
-        if (e.key === "ArrowRight") go(1);
-        if (e.key === "ArrowLeft") go(-1);
-      };
-      window.onhashchange = show;
+      function choices(id, update) {
+        const buttons = [...el(id).children];
+        buttons.forEach(
+          (button, i) =>
+            (button.onclick = () => {
+              buttons.forEach((b) =>
+                b.setAttribute("aria-pressed", String(b === button)),
+              );
+              update(i);
+            }),
+        );
+        update(0);
+      }
+      choices("goals", (i) => {
+        el("plan").textContent = i ? "Calculate excess" : "Report £650";
+        el("math").textContent = i
+          ? "£650 − £500 = £150"
+          : "No calculation needed.";
+        el("action").textContent = i === 2 ? "Submit £150" : "No payment";
+        el("detail").textContent =
+          i === 2 ? "Requires payment access." : "Balance access is enough.";
+      });
+      const pounds = (n) => "£" + n.toLocaleString("en-GB");
+      function calculate() {
+        const balance = Number(el("cash").value);
+        const kept = Math.min(balance, 500);
+        const excess = balance - kept;
+        el("amount").textContent = pounds(balance);
+        el("keep").style.width = kept / 10 + "%";
+        el("move").style.width = excess / 10 + "%";
+        el("left").textContent = pounds(kept);
+        el("save").textContent = pounds(excess);
+      }
+      el("cash").oninput = calculate;
+      calculate();
+      choices("access", (allowed) => {
+        el("gate").textContent = allowed ? "Granted" : "Missing";
+        el("outcome").className = "tile " + (allowed ? "good" : "stop");
+        el("outcome").innerHTML = allowed
+          ? "<small>Simulated result</small><b>Transferred</b>£150 credited to savings."
+          : "<small>Simulated result</small><b>Refused</b>No money moves.";
+        el("ledger").textContent = allowed
+          ? "Current account £650 → £500 · Savings £0 → £150"
+          : "Current account stays at £650 · Savings stays at £0";
+      });
       show();
     </script>
   </body>
