@@ -1,3 +1,4 @@
+import { keyboardAction } from "../Site.jsx"
 import { useState } from "react";
 
 const INSTALL_SNIPPET = `npm install @agentbank/sdk`;
@@ -113,15 +114,15 @@ export default function SdkTab({ onTryTool }) {
         <div className="sec-hdr-split">
           <div>
             <span className="sec-tag">AGENT SDK · @agentbank/sdk</span>
-            <h2 className="sec-h">AgentBankAgent TypeScript &amp; JS Client</h2>
+            <h2 className="sec-h">JavaScript &amp; TypeScript SDK</h2>
             <p className="sec-p" style={{ marginBottom: 0 }}>
               A zero-dependency client wrapping FAPI 2.0 authentication, idempotent <code className="inline-code">x-fapi-interaction-id</code> generation, and all 14 banking primitives into a single class.
             </p>
           </div>
           <div
             style={{
-              background: "#0F172A",
-              border: "1px solid #1E293B",
+              background: "#0b303a",
+              border: "1px solid #244953",
               borderRadius: 8,
               padding: "10px 14px",
               display: "flex",
@@ -177,7 +178,7 @@ export default function SdkTab({ onTryTool }) {
           {activeSnippet === "claude" && (
             <div className="wb-body">
               <div className="wb-info-bar">
-                <span>Wire <code style={{ color: "#93C5FD" }}>AgentBankAgent</code> directly into Claude <code style={{ color: "#93C5FD" }}>tool_use</code> blocks:</span>
+                <span>Wire <code style={{ color: "#91efd4" }}>AgentBankAgent</code> directly into Claude <code style={{ color: "#91efd4" }}>tool_use</code> blocks:</span>
                 <button className="mcp-copy-btn" style={{ position: "static" }} onClick={() => copy("claude", CLAUDE_SNIPPET)}>
                   {copied === "claude" ? "✓ COPIED" : "COPY CODE"}
                 </button>
@@ -201,7 +202,7 @@ export default function SdkTab({ onTryTool }) {
                   key={p.param}
                   style={{
                     display: "grid",
-                    gridTemplateColumns: "140px 90px 90px 1fr",
+                    gridTemplateColumns: "var(--options, 140px 90px 90px 1fr)",
                     gap: 16,
                     padding: "14px 20px",
                     borderBottom: "1px solid var(--line)",
@@ -272,7 +273,7 @@ export default function SdkTab({ onTryTool }) {
                   }}
                 >
                   <div
-                    onClick={() => setExpandedRow(isExp ? null : t.name)}
+                    {...keyboardAction} className="method-row" onClick={() => setExpandedRow(isExp ? null : t.name)}
                     style={{
                       display: "grid",
                       gridTemplateColumns: "230px 180px 1fr auto",

@@ -1,3 +1,4 @@
+import { keyboardAction } from "./Site.jsx"
 import { useState, useEffect, useRef, useMemo } from "react";
 import { AreaChart, Area, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, ResponsiveContainer } from "recharts";
 import { OBS_TOOLS, OBS_MODELS, makeSpans, makeTraceSteps, makeHex } from "./mock/sessions.js";
@@ -6,8 +7,8 @@ import { apiFetch } from "./api/index.js";
 function CT({ active, payload, label, unit = "" }) {
   if (!active || !payload?.length) return null;
   return (
-    <div style={{ background: "#0F172A", border: "1px solid #334155", borderRadius: 6, padding: "8px 12px", fontFamily: "var(--mono)", fontSize: 11, boxShadow: "0 8px 20px rgba(0,0,0,0.35)" }}>
-      <div style={{ color: "#94A3B8", marginBottom: 4 }}>{label}</div>
+    <div style={{ background: "#0b303a", border: "1px solid #38575c", borderRadius: 6, padding: "8px 12px", fontFamily: "var(--mono)", fontSize: 11, boxShadow: "0 8px 20px rgba(0,0,0,0.35)" }}>
+      <div style={{ color: "#aec9ca", marginBottom: 4 }}>{label}</div>
       {payload.map((p, i) => (
         <div key={i} style={{ color: p.color, fontWeight: 500 }}>
           {p.name}: {p.value}{unit}
@@ -51,8 +52,8 @@ function QuickSessionBar({ sessions, selSess, onSelect }) {
         gap: 8,
         marginBottom: 16,
         padding: "10px 14px",
-        background: "#0F172A",
-        border: "1px solid #1E293B",
+        background: "#0b303a",
+        border: "1px solid #244953",
         borderRadius: 8,
         overflowX: "auto",
       }}
@@ -63,7 +64,7 @@ function QuickSessionBar({ sessions, selSess, onSelect }) {
           fontSize: 10.5,
           fontWeight: 600,
           letterSpacing: "0.06em",
-          color: "#94A3B8",
+          color: "#aec9ca",
           textTransform: "uppercase",
           flexShrink: 0,
           marginRight: 4,
@@ -75,12 +76,12 @@ function QuickSessionBar({ sessions, selSess, onSelect }) {
         const isSel = selSess?.id === s.id;
         const srcBadge =
           s.source === "console"
-            ? { label: "CONSOLE", color: "#38BDF8" }
+            ? { label: "CONSOLE", color: "#6bdbce" }
             : s.source === "backend"
             ? { label: "LIVE", color: "#34D399" }
-            : { label: "AGENT", color: "#94A3B8" };
+            : { label: "AGENT", color: "#aec9ca" };
         const dotColor =
-          s.status === "success" ? "#10B981" : s.status === "error" ? "#EF4444" : "#F59E0B";
+          s.status === "success" ? "#10B981" : s.status === "error" ? "#ff9494" : "#F59E0B";
         return (
           <button
             key={s.id}
@@ -94,19 +95,19 @@ function QuickSessionBar({ sessions, selSess, onSelect }) {
               borderRadius: 6,
               fontFamily: "var(--sans)",
               fontSize: 11.5,
-              background: isSel ? "rgba(37, 99, 235, 0.2)" : "rgba(255, 255, 255, 0.03)",
+              background: isSel ? "rgba(0, 104, 93, 0.2)" : "rgba(255, 255, 255, 0.03)",
               border: "1px solid",
-              borderColor: isSel ? "#3B82F6" : "rgba(255, 255, 255, 0.08)",
-              color: isSel ? "#FFFFFF" : "#94A3B8",
+              borderColor: isSel ? "#298776" : "rgba(255, 255, 255, 0.08)",
+              color: isSel ? "#FFFFFF" : "#aec9ca",
               cursor: "pointer",
               flexShrink: 0,
               transition: "all 0.15s",
             }}
           >
             <span style={{ width: 6, height: 6, borderRadius: "50%", background: dotColor, flexShrink: 0 }} />
-            <span style={{ fontFamily: "var(--mono)", color: isSel ? "#60A5FA" : "#E2E8F0", fontWeight: 600 }}>{s.id}</span>
-            <span style={{ color: "#CBD5E1", fontWeight: 500 }}>{s.customer.split(" ")[0]}</span>
-            <span style={{ fontFamily: "var(--mono)", fontSize: 11, color: "#64748B" }}>· {s.tool}</span>
+            <span style={{ fontFamily: "var(--mono)", color: isSel ? "#79e6cc" : "#d1e0db", fontWeight: 600 }}>{s.id}</span>
+            <span style={{ color: "#c3d6d2", fontWeight: 500 }}>{s.customer.split(" ")[0]}</span>
+            <span style={{ fontFamily: "var(--mono)", fontSize: 11, color: "#b5d1d1" }}>· {s.tool}</span>
             <span
               style={{
                 fontFamily: "var(--mono)",
@@ -263,15 +264,15 @@ export function ObservabilityOverlay({
   }, [rec]);
 
   const spanMax = spans.length ? Math.max(...spans.map(s => s.start + s.dur)) || 1 : 1;
-  const spColors = ["#38BDF8", "#34D399", "#FBBF24", "#818CF8", "#F87171", "#2DD4BF"];
-  const tickStyle = { fill: "#64748B", fontSize: 10, fontFamily: "var(--mono)" };
+  const spColors = ["#6bdbce", "#34D399", "#FBBF24", "#bfbfff", "#F87171", "#2DD4BF"];
+  const tickStyle = { fill: "#b5d1d1", fontSize: 10, fontFamily: "var(--mono)" };
 
   return (
     <div className="obs-wrap" role="dialog" aria-modal="true" aria-label="Observability Dashboard">
       <div className="obs-top">
         <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
           <div className="obs-logo">agent<span>BANK</span></div>
-          <span className="obs-sub">Telemetry &amp; Audit Control Plane</span>
+          <span className="obs-sub">Observability</span>
           <span
             style={{
               fontFamily: "var(--mono)",
@@ -281,13 +282,13 @@ export function ObservabilityOverlay({
               borderRadius: 999,
               border: "1px solid",
               borderColor: apiMode === "live" ? "rgba(56, 189, 248, 0.4)" : "rgba(99, 102, 241, 0.4)",
-              color: apiMode === "live" ? "#38BDF8" : "#818CF8",
+              color: apiMode === "live" ? "#6bdbce" : "#b0baff",
               background: apiMode === "live" ? "rgba(56, 189, 248, 0.1)" : "rgba(99, 102, 241, 0.1)",
             }}
           >
             {apiMode === "live"
-              ? `LIVE BACKEND (${backendSyncStatus.toUpperCase()})`
-              : "SIMULATED TELEMETRY"}
+              ? `BACKEND API (${backendSyncStatus.toUpperCase()})`
+              : "SIMULATION"}
           </span>
           <span
             style={{
@@ -302,13 +303,13 @@ export function ObservabilityOverlay({
             }}
             title="ADR-0002: Every session and tool execution is recorded in a tamper-evident SHA-256 hash chain"
           >
-            SHA-256 AUDIT CHAIN VERIFIED
+            SHA-256 AUDIT MODEL
           </span>
         </div>
         <div className="obs-right">
           <div className="live-pill">
             <div className="ldot" />
-            <span className="ltext">STREAMING · {sessions.length} SESSIONS</span>
+            <span className="ltext">{obsPaused ? "PAUSED" : "STREAMING"} · {sessions.length} SESSIONS</span>
           </div>
           <button
             className={`pause-btn ${obsPaused ? "paused" : ""}`}
@@ -322,9 +323,9 @@ export function ObservabilityOverlay({
 
       <div className="obs-tabs" role="tablist">
         {[
-          ["metrics", "01 · LLM & Tool Metrics"],
-          ["trace", "02 · Agent Reasoning Trace"],
-          ["otel", "03 · OpenTelemetry Waterfall"],
+          ["metrics", "Metrics"],
+          ["trace", "Agent trace"],
+          ["otel", "Waterfall"],
         ].map(([id, lbl]) => (
           <button
             key={id}
@@ -346,11 +347,11 @@ export function ObservabilityOverlay({
           <div className="kpi-row">
             {[
               { l: "AVG LATENCY",      v: `${avgLat}ms`,                   c: "#F59E0B" },
-              { l: "TOTAL TOKENS",     v: `${(totTok / 1000).toFixed(1)}k`, c: "#38BDF8" },
-              { l: "AVG TOOL CALLS",   v: avgTool,                          c: "#818CF8" },
-              { l: "ERROR RATE",       v: `${errPct}%`,                     c: errPct > 5 ? "#EF4444" : "#10B981" },
+              { l: "TOTAL TOKENS",     v: `${(totTok / 1000).toFixed(1)}k`, c: "#6bdbce" },
+              { l: "AVG TOOL CALLS",   v: avgTool,                          c: "#b0baff" },
+              { l: "ERROR RATE",       v: `${errPct}%`,                     c: errPct > 5 ? "#ff9494" : "#10B981" },
               { l: "ACTIVE SESSIONS",  v: sessions.length,                  c: "#10B981" },
-              { l: "REGISTERED TOOLS", v: OBS_TOOLS.length,                 c: "#60A5FA" },
+              { l: "REGISTERED TOOLS", v: OBS_TOOLS.length,                 c: "#79e6cc" },
             ].map(k => (
               <div key={k.l} className="kpi">
                 <div className="kpi-lbl">{k.l}</div>
@@ -385,20 +386,20 @@ export function ObservabilityOverlay({
                 <AreaChart data={history} margin={{ top: 4, right: 4, left: -20, bottom: 0 }}>
                   <defs>
                     <linearGradient id="gl2" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#38BDF8" stopOpacity={0.28} />
-                      <stop offset="95%" stopColor="#38BDF8" stopOpacity={0} />
+                      <stop offset="5%" stopColor="#6bdbce" stopOpacity={0.28} />
+                      <stop offset="95%" stopColor="#6bdbce" stopOpacity={0} />
                     </linearGradient>
                     <linearGradient id="gl3" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#818CF8" stopOpacity={0.28} />
-                      <stop offset="95%" stopColor="#818CF8" stopOpacity={0} />
+                      <stop offset="5%" stopColor="#b0baff" stopOpacity={0.28} />
+                      <stop offset="95%" stopColor="#b0baff" stopOpacity={0} />
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,.06)" />
                   <XAxis dataKey="t" tick={tickStyle} tickLine={false} axisLine={false} />
                   <YAxis tick={tickStyle} tickLine={false} axisLine={false} />
                   <Tooltip content={<CT unit=" tok" />} />
-                  <Area type="monotone" dataKey="inputTok" stroke="#38BDF8" strokeWidth={2} fill="url(#gl2)" name="input" dot={false} />
-                  <Area type="monotone" dataKey="outputTok" stroke="#818CF8" strokeWidth={2} fill="url(#gl3)" name="output" dot={false} />
+                  <Area type="monotone" dataKey="inputTok" stroke="#6bdbce" strokeWidth={2} fill="url(#gl2)" name="input" dot={false} />
+                  <Area type="monotone" dataKey="outputTok" stroke="#b0baff" strokeWidth={2} fill="url(#gl3)" name="output" dot={false} />
                 </AreaChart>
               </ResponsiveContainer>
             </div>
@@ -409,9 +410,9 @@ export function ObservabilityOverlay({
                 <BarChart data={toolDist.slice(0, 6)} layout="vertical" margin={{ top: 0, right: 8, left: 85, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,.06)" horizontal={false} />
                   <XAxis type="number" tick={tickStyle} tickLine={false} axisLine={false} />
-                  <YAxis type="category" dataKey="name" tick={{ fill: "#94A3B8", fontSize: 10, fontFamily: "var(--mono)" }} tickLine={false} axisLine={false} />
+                  <YAxis type="category" dataKey="name" tick={{ fill: "#aec9ca", fontSize: 10, fontFamily: "var(--mono)" }} tickLine={false} axisLine={false} />
                   <Tooltip content={<CT />} />
-                  <Bar dataKey="calls" fill="#3B82F6" radius={[0, 4, 4, 0]} name="calls" />
+                  <Bar dataKey="calls" fill="#298776" radius={[0, 4, 4, 0]} name="calls" />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -427,9 +428,9 @@ export function ObservabilityOverlay({
                 fontSize: 11,
                 padding: "7px 14px",
                 borderRadius: 6,
-                background: "#0F172A",
-                border: "1px solid #1E293B",
-                color: "#93C5FD",
+                background: "#0b303a",
+                border: "1px solid #244953",
+                color: "#91efd4",
                 cursor: "pointer",
               }}
             >
@@ -484,18 +485,18 @@ export function ObservabilityOverlay({
               <div
                 key={s.id}
                 className={`srow ${activeSession?.id === s.id ? "on" : ""} ${s.source === "console" || s.source === "backend" ? "console-row" : ""}`}
-                onClick={() => { setSelSess(s); setObsTab("trace"); }}
+                {...keyboardAction} onClick={() => { setSelSess(s); setObsTab("trace"); }}
                 title="Click to inspect reasoning trace and OpenTelemetry waterfall"
               >
-                <span style={{ color: "#60A5FA", fontFamily: "var(--mono)", fontWeight: 600 }}>{s.id}</span>
-                <span style={{ color: "#94A3B8", fontFamily: "var(--mono)", fontSize: 11 }}>{s.model.replace("claude-", "")}</span>
-                <span style={{ color: s.source === "console" || s.source === "backend" ? "#38BDF8" : "#F1F5F9", fontWeight: 500 }}>
+                <span style={{ color: "#79e6cc", fontFamily: "var(--mono)", fontWeight: 600 }}>{s.id}</span>
+                <span style={{ color: "#aec9ca", fontFamily: "var(--mono)", fontSize: 11 }}>{s.model.replace("claude-", "")}</span>
+                <span style={{ color: s.source === "console" || s.source === "backend" ? "#6bdbce" : "#edf4f1", fontWeight: 500 }}>
                   {s.customer}
                 </span>
                 <span style={{ color: "#F59E0B", fontFamily: "var(--mono)" }}>{s.latency}ms</span>
-                <span style={{ color: "#CBD5E1", fontFamily: "var(--mono)" }}>{((s.inputTok + s.outputTok) / 1000).toFixed(1)}k</span>
+                <span style={{ color: "#c3d6d2", fontFamily: "var(--mono)" }}>{((s.inputTok + s.outputTok) / 1000).toFixed(1)}k</span>
                 <span><span className={`sbadge sb-${s.status}`}>{s.status}</span></span>
-                <span style={{ color: "#93C5FD", fontFamily: "var(--mono)", fontSize: 11 }}>{s.tool}()</span>
+                <span style={{ color: "#91efd4", fontFamily: "var(--mono)", fontSize: 11 }}>{s.tool}()</span>
               </div>
             ))}
           </div>
@@ -522,7 +523,7 @@ export function ObservabilityOverlay({
                         borderRadius: 5,
                         background: "rgba(56, 189, 248, 0.12)",
                         border: "1px solid rgba(56, 189, 248, 0.35)",
-                        color: "#38BDF8",
+                        color: "#6bdbce",
                         cursor: "pointer",
                       }}
                     >
@@ -538,7 +539,7 @@ export function ObservabilityOverlay({
                     </div>
                   ))}
                   {traceLines.length < fullTraceSteps.length && (
-                    <span style={{ color: "#38BDF8", animation: "pulse 1s infinite" }}>▌</span>
+                    <span style={{ color: "#6bdbce", animation: "pulse 1s infinite" }}>▌</span>
                   )}
                 </div>
               </div>
@@ -566,10 +567,10 @@ export function ObservabilityOverlay({
                 <div className="detail-sec">
                   <div
                     style={{ display: "flex", justifyContent: "space-between", alignItems: "center", cursor: "pointer" }}
-                    onClick={() => setShowAuditHashes(h => !h)}
+                    {...keyboardAction} onClick={() => setShowAuditHashes(h => !h)}
                   >
                     <div className="dlbl" style={{ marginBottom: 0 }}>Cryptographic Audit Chain</div>
-                    <span style={{ fontFamily: "var(--mono)", fontSize: 10.5, color: "#38BDF8" }}>
+                    <span style={{ fontFamily: "var(--mono)", fontSize: 10.5, color: "#6bdbce" }}>
                       {showAuditHashes ? "Hide ▴" : "Inspect ▾"}
                     </span>
                   </div>
@@ -591,7 +592,7 @@ export function ObservabilityOverlay({
 
                 <div className="detail-sec">
                   <div className="dlbl">Token Distribution</div>
-                  {[["Input", activeSession.inputTok, "#38BDF8"], ["Output", activeSession.outputTok, "#818CF8"]].map(([k, v, col]) => (
+                  {[["Input", activeSession.inputTok, "#6bdbce"], ["Output", activeSession.outputTok, "#b0baff"]].map(([k, v, col]) => (
                     <div key={k} className="tok-wrap">
                       <div className="tok-row">
                         <span>{k} tokens</span>
@@ -616,11 +617,11 @@ export function ObservabilityOverlay({
             <>
               <div className="kpi-row" style={{ marginBottom: 16 }}>
                 {[
-                  ["TRACE ID", activeSession.traceId.slice(0, 16) + "…", "#E2E8F0"],
-                  ["TOTAL SPANS", spans.length, "#38BDF8"],
+                  ["TRACE ID", activeSession.traceId.slice(0, 16) + "…", "#d1e0db"],
+                  ["TOTAL SPANS", spans.length, "#6bdbce"],
                   ["ROOT DURATION", spanMax + "ms", "#F59E0B"],
                   ["SERVICES TRAVERSED", [...new Set(spans.map(s => s.service))].length, "#10B981"],
-                  ["SPAN ERRORS", spans.filter(s => s.status === "error").length, spans.some(s => s.status === "error") ? "#EF4444" : "#10B981"],
+                  ["SPAN ERRORS", spans.filter(s => s.status === "error").length, spans.some(s => s.status === "error") ? "#ff9494" : "#10B981"],
                 ].map(([l, v, c]) => (
                   <div key={l} className="kpi" style={{ padding: "12px 14px" }}>
                     <div className="kpi-lbl">{l}</div>
@@ -633,12 +634,12 @@ export function ObservabilityOverlay({
                 <div className="panel-hdr">
                   <span className="panel-hdr-lbl">OpenTelemetry Distributed Trace Waterfall · {activeSession.id}</span>
                   <span className="panel-tid">{activeSession.traceId}</span>
-                  <span style={{ fontFamily: "var(--mono)", fontSize: 10.5, color: "#94A3B8", marginLeft: "auto" }}>{activeSession.model}</span>
+                  <span style={{ fontFamily: "var(--mono)", fontSize: 10.5, color: "#aec9ca", marginLeft: "auto" }}>{activeSession.model}</span>
                 </div>
                 <div className="span-body">
                   <div style={{ display: "flex", paddingLeft: 230, paddingBottom: 8, minWidth: 520 }}>
                     {[0, 25, 50, 75, 100].map(p => (
-                      <span key={p} style={{ fontFamily: "var(--mono)", fontSize: 10, color: "#64748B", flex: 1 }}>
+                      <span key={p} style={{ fontFamily: "var(--mono)", fontSize: 10, color: "#b5d1d1", flex: 1 }}>
                         {Math.round(spanMax * p / 100)}ms
                       </span>
                     ))}
@@ -658,7 +659,7 @@ export function ObservabilityOverlay({
                           style={{
                             left: (sp.start / spanMax * 100) + "%",
                             width: Math.max(sp.dur / spanMax * 100, 0.8) + "%",
-                            background: sp.status === "ok" ? spColors[i % spColors.length] : "#EF4444",
+                            background: sp.status === "ok" ? spColors[i % spColors.length] : "#ff9494",
                           }}
                         >
                           {sp.dur > spanMax * 0.08 ? sp.dur + "ms" : ""}
@@ -679,9 +680,9 @@ export function ObservabilityOverlay({
                     fontSize: 11,
                     padding: "8px 14px",
                     borderRadius: 6,
-                    background: "#0F172A",
-                    border: "1px solid #1E293B",
-                    color: "#38BDF8",
+                    background: "#0b303a",
+                    border: "1px solid #244953",
+                    color: "#6bdbce",
                     cursor: "pointer",
                   }}
                 >
@@ -710,7 +711,7 @@ export function ObservabilityOverlay({
                         ].map(([k, v]) => (
                           <div key={k} className="attr-row">
                             <span className="attr-k">{k}</span>
-                            <span className="attr-v" style={{ color: k === "otel.status_code" && sp.status === "error" ? "#EF4444" : undefined }}>{v}</span>
+                            <span className="attr-v" style={{ color: k === "otel.status_code" && sp.status === "error" ? "#ff9494" : undefined }}>{v}</span>
                           </div>
                         ))}
                       </div>

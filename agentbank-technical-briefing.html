@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>agentBANK — Executive Architecture Briefing · When Agents Are the Interface</title>
+<title>Technical exhibits · agentBANK</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -11,20 +12,20 @@
   :root {
     --bg: #F8FAFC;
     --surface: #FFFFFF;
-    --surface-subtle: #F1F5F9;
+    --surface-subtle: #edf4f1;
     --surface-hover: #F8FAFC;
-    --dark-bg: #090D16;
-    --dark-surface: #0F172A;
-    --dark-elevated: #1E293B;
-    --ink: #0B1120;
-    --ink-2: #334155;
-    --muted: #64748B;
-    --border: #E2E8F0;
-    --border-strong: #CBD5E1;
-    --accent: #2563EB;
-    --accent-dark: #1D4ED8;
-    --accent-soft: #EFF6FF;
-    --accent-border: #BFDBFE;
+    --dark-bg: #061d25;
+    --dark-surface: #0b303a;
+    --dark-elevated: #244953;
+    --ink: #092e38;
+    --ink-2: #38575c;
+    --muted: #50696d;
+    --border: #d1e0db;
+    --border-strong: #c3d6d2;
+    --accent: #00685d;
+    --accent-dark: #004e47;
+    --accent-soft: #e3f5ed;
+    --accent-border: #a5dacc;
     --cyan: #0EA5E9;
     --cyan-soft: #F0F9FF;
     --emerald: #10B981;
@@ -98,7 +99,7 @@
     letter-spacing: -0.03em;
     box-shadow: inset 0 0 0 1px rgba(255,255,255,0.15);
   }
-  .brand-mark-box span { color: #60A5FA; }
+  .brand-mark-box span { color: #79e6cc; }
   .brand-text {
     font-family: var(--display);
     font-weight: 700;
@@ -350,7 +351,7 @@
   }
   .stack-card.active {
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1), var(--shadow-md);
+    box-shadow: 0 0 0 3px rgba(0, 104, 93, 0.1), var(--shadow-md);
   }
   .stack-card-top {
     display: flex;
@@ -464,7 +465,7 @@
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #60A5FA;
+    color: #79e6cc;
   }
   .inspector-std {
     font-family: var(--mono);
@@ -472,7 +473,7 @@
     padding: 2px 8px;
     border-radius: 4px;
     background: rgba(59, 130, 246, 0.15);
-    color: #93C5FD;
+    color: #91efd4;
     border: 1px solid rgba(59, 130, 246, 0.3);
   }
   .inspector-body {
@@ -488,7 +489,7 @@
   }
   .inspector-desc {
     font-size: 13.5px;
-    color: #94A3B8;
+    color: #aec9ca;
     line-height: 1.6;
     margin-bottom: 18px;
   }
@@ -507,7 +508,7 @@
   .spec-k {
     font-family: var(--mono);
     font-size: 10px;
-    color: #64748B;
+    color: #50696d;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     margin-bottom: 3px;
@@ -515,13 +516,13 @@
   .spec-v {
     font-family: var(--mono);
     font-size: 12px;
-    color: #E2E8F0;
+    color: #d1e0db;
     font-weight: 500;
   }
   .inspector-code-lbl {
     font-family: var(--mono);
     font-size: 10px;
-    color: #94A3B8;
+    color: #aec9ca;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     margin-bottom: 6px;
@@ -585,7 +586,7 @@
   .recipe-btn.active {
     background: var(--accent-soft);
     border-color: var(--accent);
-    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+    box-shadow: 0 0 0 2px rgba(0, 104, 93, 0.1);
   }
   .rb-tag {
     font-family: var(--mono);
@@ -671,7 +672,7 @@
     padding: 1px 5px;
     border-radius: 3px;
     background: rgba(239, 68, 68, 0.12);
-    color: #DC2626;
+    color: #9d1b1b;
     text-decoration: none;
   }
 
@@ -698,7 +699,7 @@
   .prim-item.in-chain {
     background: var(--accent-soft);
     border-color: var(--accent);
-    box-shadow: 0 1px 4px rgba(37, 99, 235, 0.1);
+    box-shadow: 0 1px 4px rgba(0, 104, 93, 0.1);
   }
   .prim-name {
     font-family: var(--mono);
@@ -769,7 +770,7 @@
   }
   .j-step.active {
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1), var(--shadow-md);
+    box-shadow: 0 0 0 3px rgba(0, 104, 93, 0.1), var(--shadow-md);
     background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFF 100%);
   }
   .j-step-top {
@@ -843,7 +844,7 @@
     margin-bottom: 8px;
   }
   .ji-pane.dark-pane .ji-tag {
-    color: #38BDF8;
+    color: #6bdbce;
   }
   .ji-headline {
     font-family: var(--display);
@@ -857,7 +858,7 @@
     line-height: 1.6;
   }
   .ji-pane.dark-pane .ji-body {
-    color: #94A3B8;
+    color: #aec9ca;
   }
   .ji-code {
     margin-top: 12px;
@@ -910,7 +911,7 @@
     width: 100%;
     height: 100%;
     border: 1px dashed rgba(148, 163, 184, 0.28);
-    background: radial-gradient(circle, rgba(37, 99, 235, 0.06) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(0, 104, 93, 0.06) 0%, transparent 70%);
   }
   .ring-2 {
     width: 72%;
@@ -922,14 +923,14 @@
     width: 38%;
     height: 38%;
     border-radius: 50%;
-    background: linear-gradient(135deg, #2563EB 0%, #0EA5E9 100%);
+    background: linear-gradient(135deg, #00685d 0%, #0EA5E9 100%);
     color: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
     padding: 16px;
-    box-shadow: 0 0 32px rgba(37, 99, 235, 0.45);
+    box-shadow: 0 0 32px rgba(0, 104, 93, 0.45);
     z-index: 3;
   }
   .ring-label {
@@ -939,7 +940,7 @@
     font-size: 9.5px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #94A3B8;
+    color: #aec9ca;
     background: var(--dark-surface);
     padding: 2px 8px;
     border-radius: 4px;
@@ -965,8 +966,8 @@
     font-weight: 500;
     padding: 4px 10px;
     border-radius: 999px;
-    background: #1E293B;
-    color: #E2E8F0;
+    background: #244953;
+    color: #d1e0db;
     border: 1px solid rgba(255, 255, 255, 0.14);
     white-space: nowrap;
     z-index: 4;
@@ -976,9 +977,9 @@
     top: 15%;
     left: 50%;
     transform: translate(-50%, -50%);
-    background: #2563EB;
+    background: #00685d;
     color: #FFFFFF;
-    border-color: #60A5FA;
+    border-color: #79e6cc;
     font-weight: 600;
   }
   .orbit-label.pos-commerce { top: 38%; right: 8%; }
@@ -1010,7 +1011,7 @@
   }
   .imp-card.active {
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08), var(--shadow-md);
+    box-shadow: 0 0 0 3px rgba(0, 104, 93, 0.08), var(--shadow-md);
   }
   .imp-hdr {
     display: flex;
@@ -1319,26 +1320,65 @@
     .sc-header { grid-template-columns: 32px 1fr; }
     .sc-right { grid-column: 2; }
   }
+  /* Shared site identity with a separate navigation row for the exhibits. */
+  :root{--bg:#f8f8f2}
+  body{background:#f8f8f2}
+  header.topbar{position:static;background:linear-gradient(#092e38 64px,white 64px)}
+  .topbar-inner{display:block;height:auto;padding:0;width:min(92%,1240px)}
+  .spec-box .spec-k{color:#b5d1d1}
+  .mast{height:64px;display:flex;align-items:center;gap:20px;font:600 14px Arial,sans-serif;color:white}
+  .mast a{color:inherit;text-decoration:none}
+  .mast a:hover{color:#91efd4}
+  .mast .wordmark{font:bold 23px Arial,sans-serif;letter-spacing:-1.1px}
+  .wordmark span{color:#91efd4}
+  .mast>span{letter-spacing:.1em;text-transform:uppercase;font-size:12px;color:#cee0df;margin-right:auto}
+  nav.tabs{display:flex;flex-wrap:wrap;border:0;padding:0;background:transparent;gap:4px 18px;box-shadow:none}
+  .tabs .tab-btn{font:600 14px Arial,sans-serif;border:0;border-bottom:3px solid transparent;padding:14px 2px;border-radius:0;color:#395a60}
+  .tabs .tab-btn.active{color:#00685d;border-color:#00685d;box-shadow:none}
+  .t-num{display:none}
+  main{width:min(92%,1240px);padding:34px 0}
+  .slide-title{font-size:clamp(28px,3.4vw,44px);line-height:1.15}
+  .slide-header{gap:14px;flex-wrap:wrap}
+  main *{min-width:0;overflow-wrap:anywhere}
+  pre{overflow:auto}
+  :focus-visible{outline:3px solid #da6b25;outline-offset:-3px}
+  .inspector-card{top:20px}
+  @media(max-width:760px){
+    .mast{gap:14px;font-size:13px;height:54px}
+    header.topbar{background:linear-gradient(#092e38 54px,white 54px)}
+    .mast>span{display:none}
+    .mast .wordmark{font-size:19px;margin-right:auto}
+    nav.tabs{gap:0 12px;justify-content:flex-start}
+    .tabs .tab-btn{padding:10px 0;font-size:13px}
+    main{padding:26px 0}
+    .slide-header,.eyebrow-row,.stack-card-top,.inspector-hdr,.sc-right,.exhibit-nav,.j-step-top,.filter-pills,.src{flex-wrap:wrap}
+    .exhibit-progress{order:3;width:100%}
+    .nav-step-btn{font-size:13px;padding:8px}
+    .exhibit-nav{gap:10px}
+    .inspector-body,.stack-card,.sc-body{padding:16px}
+    .inspector-card{position:static}
+    .stack-card-top>*{white-space:normal}
+  }
 </style>
 </head>
 <body>
 
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="/">
-      <div class="brand-mark-box">A<span>B</span></div>
-      <span class="brand-text">agent<span>BANK</span></span>
-      <div class="brand-divider"></div>
-      <span class="brand-sub">Executive Briefing</span>
-    </a>
-    <nav class="tabs" role="tablist" aria-label="Executive briefing exhibits">
-      <button class="tab-btn active" role="tab" aria-selected="true" data-view="eco"><span class="t-num">01</span>The 4-Layer Stack</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-view="cap"><span class="t-num">02</span>Features &rarr; Primitives</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-view="ux"><span class="t-num">03</span>Customer Journey</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-view="future"><span class="t-num">04</span>Lifestyle Super-Agent</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-view="blended"><span class="t-num">05</span>Blended Outcomes</button>
+    <div class="mast">
+      <a class="wordmark" href="/" aria-label="agentBANK home">agent<span>BANK</span></a>
+      <span>Technical exhibits</span>
+      <a href="/">← Home</a>
+      <a href="/#arch">Architecture</a>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Technical exhibits">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-view="eco"><span class="t-num">01</span>Four layers</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-view="cap"><span class="t-num">02</span>Banking tools</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-view="ux"><span class="t-num">03</span>Customer journey</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-view="future"><span class="t-num">04</span>Assistant ecosystem</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-view="blended"><span class="t-num">05</span>Combined services</button>
     </nav>
-    <a class="platform-link" href="/">&larr; Interactive Platform</a>
+
   </div>
 </header>
 
@@ -1352,14 +1392,14 @@
         <span class="eyebrow-badge">Exhibit 01 · Architecture</span>
         <span class="eyebrow-meta">BIAN v12 · Open Banking v3.1 · FAPI 2.0 · MCP 1.0</span>
       </div>
-      <h1 class="slide-title">When a person's primary tool is an agent, every service sits in the same four-layer stack.</h1>
+      <h1 class="slide-title">How an assistant reaches a banking service</h1>
       <p class="slide-sub">
         People stop navigating screens; they express intent to an agent. The agent reaches into domain rails &mdash; finance, commerce, travel, health &mdash; through typed interfaces (<strong>MCP 1.0</strong>, <strong>Open Banking v3.1</strong>, <strong>BIAN v12</strong>) backed by a shared cryptographic trust fabric.
       </p>
     </div>
     <div class="disclosure-hint">
       <span class="disclosure-dot"></span>
-      <span>Click any architectural layer to inspect live protocol specifications</span>
+      <span>Select a layer to inspect a sample request</span>
     </div>
   </div>
 
@@ -1431,7 +1471,7 @@
           <div class="spec-box"><div class="spec-k">Channel Mode</div><div class="spec-v">Zero-Screen Delegation</div></div>
           <div class="spec-box"><div class="spec-k">Safety Boundary</div><div class="spec-v">£500 Min Buffer Rule</div></div>
         </div>
-        <div class="inspector-code-lbl">LIVE PAYLOAD / TELEMETRY PREVIEW</div>
+        <div class="inspector-code-lbl">SAMPLE PAYLOAD / TELEMETRY</div>
         <pre class="inspector-code" id="ex1InspCode">{
   "intent": "sweep_surplus_to_savings",
   "customerRef": "PAR-ARIA",
@@ -1445,7 +1485,7 @@
 
   <div class="takeaway">
     <div class="takeaway-left">
-      <div class="label">Executive Takeaway</div>
+      <div class="label">Design implications</div>
       <div class="body">
         The customer-facing interface is the agent. Everything else &mdash; including <strong>agentBANK's 10 BIAN v12 domains</strong> &mdash; is a programmable <strong>rail</strong> behind it, governed by cryptographic consent and auditability.
       </div>
@@ -1461,7 +1501,7 @@
         <span class="eyebrow-badge">Exhibit 02 · Capability Model</span>
         <span class="eyebrow-meta">14 MCP &amp; SDK Primitives · 10 BIAN Domains</span>
       </div>
-      <h1 class="slide-title">Products stop being screens. They become 14 named capabilities an agent can compose.</h1>
+      <h1 class="slide-title">How 14 banking tools fit together</h1>
       <p class="slide-sub">
         A traditional retail bank app has hundreds of screens. An agent needs none of them. In <strong>agentBANK</strong>, 10 BIAN v12 Service Domains and 44 endpoints distil into <strong>14 typed tool primitives</strong> that compose into any customer outcome.
       </p>
@@ -1582,18 +1622,18 @@
 
       <div class="prim-detail-drawer" id="primDetailDrawer">
         <div>
-          <span style="color:#60A5FA;font-weight:600;" id="pdName">get_party()</span>
-          <span style="color:#94A3B8;margin-left:8px;" id="pdBian">SD-PartyReference</span>
+          <span style="color:#79e6cc;font-weight:600;" id="pdName">get_party()</span>
+          <span style="color:#aec9ca;margin-left:8px;" id="pdBian">SD-PartyReference</span>
         </div>
         <div style="color:#34D399;" id="pdEp">GET /open-banking/v3.1/party</div>
-        <div style="color:#CBD5E1;font-size:10.5px;">params: <span id="pdParams">consent_token?</span></div>
+        <div style="color:#c3d6d2;font-size:10.5px;">params: <span id="pdParams">consent_token?</span></div>
       </div>
     </div>
   </div>
 
   <div class="takeaway">
     <div class="takeaway-left">
-      <div class="label">Executive Takeaway</div>
+      <div class="label">Design implications</div>
       <div class="body">
         Features &rarr; <strong>primitives</strong>. The job of banking product teams shifts from designing form screens to designing clean, composable capabilities (like agentBANK's 14 tools) that any authorized agent can orchestrate.
       </div>
@@ -1609,7 +1649,7 @@
         <span class="eyebrow-badge">Exhibit 03 · Customer Experience</span>
         <span class="eyebrow-meta">Zero-Screen Execution · Cryptographic Auditability</span>
       </div>
-      <h1 class="slide-title">The person says one sentence. The agent does the rest &mdash; visibly.</h1>
+      <h1 class="slide-title">Inside a simulated savings transfer</h1>
       <p class="slide-sub">
         Every step is typed, scoped, and logged. Aria Chen (<code>PAR-ARIA</code>) never opens a banking app, fills a form, or copies a sort code. Trust comes from explicit FAPI 2.0 scope and a replayable SHA-256 audit record.
       </p>
@@ -1682,7 +1722,7 @@
 
   <div class="takeaway">
     <div class="takeaway-left">
-      <div class="label">Executive Takeaway</div>
+      <div class="label">Design implications</div>
       <div class="body">
         Trust is no longer the login page. It is <strong>explicit FAPI 2.0 scope + visible reasoning trace + replayable cryptographic audit record</strong>.
       </div>
@@ -1698,7 +1738,7 @@
         <span class="eyebrow-badge">Exhibit 04 · Strategic Shift</span>
         <span class="eyebrow-meta">One Super-Agent Interface · Many Domain Rails</span>
       </div>
-      <h1 class="slide-title">Most consumers end up with one agent across most of life. Every domain plugs into it.</h1>
+      <h1 class="slide-title">How a personal assistant could connect services</h1>
       <p class="slide-sub">
         The lifestyle agent becomes the primary interface. Around it sit the domain rails the person relies on &mdash; finance (<strong>agentBANK</strong>), commerce, travel, health, utilities &mdash; all reached through typed, consented MCP tool calls.
       </p>
@@ -1739,7 +1779,7 @@
         <div class="imp-hdr">
           <div>
             <div class="imp-num">01 &middot; The Channel Collapses</div>
-            <div class="imp-title">Apps stop being where day-to-day banking happens.</div>
+            <div class="imp-title">An assistant can be another way to access the bank.</div>
           </div>
           <span class="imp-chev">▾</span>
         </div>
@@ -1780,8 +1820,8 @@
       <div class="imp-card">
         <div class="imp-hdr">
           <div>
-            <div class="imp-num">04 &middot; Audit Replaces Support Tickets</div>
-            <div class="imp-title">Disputes are resolved by replaying cryptographic reasoning trails.</div>
+            <div class="imp-num">04 &middot; Audit supports investigations</div>
+            <div class="imp-title">Request records help support teams investigate disputes.</div>
           </div>
           <span class="imp-chev">▾</span>
         </div>
@@ -1809,7 +1849,7 @@
 
   <div class="takeaway">
     <div class="takeaway-left">
-      <div class="label">Executive Takeaway</div>
+      <div class="label">Design implications</div>
       <div class="body">
         One agent, many rails. The consumer's relationship is with their agent; each provider's relationship is won through the reliability and clarity of the tool calls the agent chooses to make.
       </div>
@@ -1825,7 +1865,7 @@
         <span class="eyebrow-badge">Exhibit 05 · Cross-Ecosystem Orchestration</span>
         <span class="eyebrow-meta">Multi-Rail Composition · Real-World Scenarios</span>
       </div>
-      <h1 class="slide-title">The most valuable outcomes blend tools across ecosystems, not from any single rail.</h1>
+      <h1 class="slide-title">Combining banking tools with other services</h1>
       <p class="slide-sub">
         When one agent can coordinate your bank (<strong>agentBANK</strong>), inbox, calendar, travel, and commerce, it stops being a better banking app and becomes <em>autonomous life admin</em>.
       </p>
@@ -1973,7 +2013,7 @@
 
   <div class="takeaway">
     <div class="takeaway-left">
-      <div class="label">Executive Takeaway</div>
+      <div class="label">Design implications</div>
       <div class="body">
         Any single provider &mdash; bank, airline, inbox &mdash; only sees a slice of the problem. <strong>The agent's advantage is that it sits above all of them</strong>, composing their tools into end-to-end outcomes.
       </div>
@@ -1992,7 +2032,7 @@
 
 <footer class="src">
   <span>Architecture anchored in open financial &amp; agent standards (MCP 1.0, FAPI&nbsp;2.0, Open Banking v3.1, BIAN v12) and the <a href="/">agentBANK reference platform</a>.</span>
-  <span><a href="/">Return to Interactive Platform &rarr;</a></span>
+  <span><a href="./agentbank-executive-visuals.html">Executive briefing &rarr;</a></span>
 </footer>
 
 <script>
@@ -2005,8 +2045,24 @@
   const progressText = document.getElementById('progressText');
   let currentIdx = 0;
 
+  document.querySelectorAll('.stack-card, .j-step, .imp-card, .sc-header').forEach(card => {
+    card.tabIndex = 0;
+    card.setAttribute('role','button');
+    card.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        card.click();
+      }
+    });
+  });
+
   function activateIndex(idx) {
     if (idx < 0 || idx >= ORDER.length) return;
+    if (location.protocol !== 'file:') {
+      const url = new URL(location.href);
+      url.searchParams.set('exhibit', idx + 1);
+      history.replaceState(null, '', url);
+    }
     currentIdx = idx;
     const target = ORDER[idx];
     buttons.forEach((b, i) => {
@@ -2026,6 +2082,7 @@
   nextBtn.addEventListener('click', () => activateIndex(currentIdx + 1));
 
   document.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.altKey || e.ctrlKey) return;
     if (e.key >= '1' && e.key <= '5') activateIndex(Number(e.key) - 1);
     else if (e.key === 'ArrowRight') activateIndex(currentIdx + 1);
     else if (e.key === 'ArrowLeft') activateIndex(currentIdx - 1);

@@ -928,6 +928,19 @@
         }
       }
     </style>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <style>
+      header>div { min-height:64px; padding-block:8px }
+      .home { margin-left:auto; color:white; font-size:14px; text-decoration:none }
+      .home:hover { text-decoration:underline }
+      #full { margin-left:0 }
+      @media(max-width:620px){
+        header>div { min-height:54px }
+        .home { font-size:13px }
+        header .kicker { display:none }
+        .home + button { margin-left:0 }
+      }
+    </style>
   </head>
   <body>
     <header>
@@ -936,7 +949,7 @@
           >agent<span>BANK</span></a
         >
         <span class="kicker">Executive briefing</span
-        ><button id="full" hidden>Full screen</button>
+        ><a class="home" href="./index.html">← Home</a><button id="full" hidden>Full screen</button>
       </div>
     </header>
     <main>
@@ -1315,7 +1328,7 @@
       </section>
       <footer>
         <span id="progress"></span>
-        <a id="tech" target="_blank" rel="noopener">Technical exhibit ↗︎</a>
+        <a id="tech" target="_blank" rel="noopener">Technical exhibits ↗︎</a>
         <div class="controls">
           <button id="back">← Back</button><button id="next">Next →</button>
         </div>
