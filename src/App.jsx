@@ -1,3 +1,4 @@
+import { Home, SiteNav, SiteFooter, route, keyboardAction } from "./Site.jsx"
 import { useState, useEffect, useRef } from "react";
 
 import { DOMAINS } from "./data/domains.js";
@@ -22,7 +23,7 @@ const HERO_LAYERS = [
     tag: "Claude · Custom SDK · Cursor",
     summary: "Translates natural language customer goals into deterministic multi-step execution plans.",
     detail: "Holds customer context (PAR-ARIA), enforces safety buffers (£500 min balance), and orchestrates tool calls across 10 BIAN domains.",
-    ctaLabel: "Inspect AI Channel →",
+    ctaLabel: "Inspect agent channel →",
     targetTab: "channel",
   },
   {
@@ -40,7 +41,7 @@ const HERO_LAYERS = [
     tag: "OAuth 2.0 · RFC 9449 DPoP · SHA-256",
     summary: "Verifies scoped consent tokens, prevents DPoP proof replay, and chains every call in a SHA-256 ledger.",
     detail: "Per-customer rate limiting on payment initiation, sender-constrained jti replay checks, and real-time OpenTelemetry span waterfalls.",
-    ctaLabel: "Open Live Observability →",
+    ctaLabel: "Open observability →",
     targetAction: "obs",
   },
   {
@@ -193,27 +194,27 @@ const DOMAIN_CATEGORIES = {
 const CSS = `
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
 :root{
-  --bg:#F8FAFC;
+  --bg:#f8f8f2;
   --surface:#FFFFFF;
-  --cream:#F1F5F9;
-  --ink:#0B1120;
-  --ink-2:#334155;
-  --mid:#64748B;
-  --line:#E2E8F0;
-  --line-strong:#CBD5E1;
-  --accent:#2563EB;
-  --accent-dark:#1D4ED8;
-  --accent-soft:#EFF6FF;
-  --accent-border:#BFDBFE;
-  --gold:#2563EB;
+  --cream:#edf4f1;
+  --ink:#092e38;
+  --ink-2:#38575c;
+  --mid:#50696d;
+  --line:#d1e0db;
+  --line-strong:#c3d6d2;
+  --accent:#00685d;
+  --accent-dark:#004e47;
+  --accent-soft:#e3f5ed;
+  --accent-border:#a5dacc;
+  --gold:#00685d;
   --mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --sans:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --display:'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --dbg:#090D16;
-  --dsurf:#0F172A;
-  --dcard:#131C31;
-  --dborder:#1E293B;
-  --blue:#38BDF8;
+  --dbg:#061d25;
+  --dsurf:#0b303a;
+  --dcard:#123c46;
+  --dborder:#244953;
+  --blue:#6bdbce;
   --green:#10B981;
   --purple:#818CF8;
   --red:#EF4444;
@@ -225,67 +226,28 @@ const CSS = `
   --shadow-md:0 4px 12px -2px rgba(15,23,42,0.06), 0 2px 4px -2px rgba(15,23,42,0.03);
   --shadow-lg:0 12px 28px -6px rgba(15,23,42,0.08), 0 4px 10px -3px rgba(15,23,42,0.04);
 }
-html{scroll-behavior:smooth;}
-body{background:var(--bg);color:var(--ink);font-family:var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
 
-/* ───── Top Institutional Navbar ───── */
-.nav{position:fixed;top:0;left:0;right:0;z-index:300;display:flex;align-items:center;justify-content:space-between;padding:0 36px;height:64px;background:rgba(255,255,255,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
-.nav-brand{display:flex;align-items:center;gap:10px;cursor:pointer;}
-.nav-mark{width:30px;height:30px;border-radius:7px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:-0.03em;}
-.nav-mark span{color:#60A5FA;}
-.nav-logo{font-family:var(--display);font-size:17px;font-weight:700;color:var(--ink);letter-spacing:-0.025em;}
-.nav-logo span{color:var(--accent);}
-.nav-links{display:flex;gap:22px;align-items:center;}
-.nl{font-size:13px;font-weight:500;color:var(--mid);cursor:pointer;text-decoration:none;transition:color .16s;}
-.nl:hover{color:var(--accent);}
-.nav-btn{font-family:var(--sans);background:var(--accent);color:#fff;padding:8px 16px;font-size:12.5px;font-weight:600;border-radius:var(--radius-sm);border:1px solid var(--accent);cursor:pointer;transition:all .16s;box-shadow:var(--shadow-sm);}
-.nav-btn:hover{background:var(--accent-dark);border-color:var(--accent-dark);}
-.nav-btn-outline{background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);}
-.nav-btn-outline:hover{background:var(--accent-soft);color:var(--accent);border-color:var(--accent);}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
 
-/* ───── Hero Section (2-Column Precision Layout) ───── */
-.hero{padding:112px 36px 72px;position:relative;overflow:hidden;background:linear-gradient(180deg,#FFFFFF 0%,#F8FAFC 100%);border-bottom:1px solid var(--line);}
-.hero-grid{position:absolute;inset:0;background-image:linear-gradient(to right,rgba(226,232,240,0.45) 1px,transparent 1px),linear-gradient(to bottom,rgba(226,232,240,0.45) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;}
-.hero-container{position:relative;max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1.1fr 0.9fr;gap:48px;align-items:center;}
-.hero-tag{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-border);border-radius:999px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:0.05em;padding:5px 13px;margin-bottom:22px;}
-.hero-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite;}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
-h1{font-family:var(--display);font-size:clamp(36px,4.4vw,56px);font-weight:700;line-height:1.08;letter-spacing:-0.03em;margin-bottom:20px;color:var(--ink);}
-h1 em{font-style:normal;color:var(--accent);}
-.hero-p{font-size:16.5px;color:var(--ink-2);line-height:1.65;max-width:580px;margin-bottom:32px;font-weight:400;}
-.btn-row{display:flex;gap:12px;flex-wrap:wrap;}
-.btn-dark{font-family:var(--sans);background:var(--accent);color:#fff;padding:11px 22px;font-size:13.5px;font-weight:600;border-radius:var(--radius-sm);border:1px solid var(--accent);cursor:pointer;transition:all .16s;box-shadow:var(--shadow-sm);}
-.btn-dark:hover{background:var(--accent-dark);border-color:var(--accent-dark);}
-.btn-light{font-family:var(--sans);background:var(--surface);color:var(--ink);padding:11px 20px;font-size:13.5px;font-weight:600;border-radius:var(--radius-sm);border:1px solid var(--line-strong);cursor:pointer;transition:all .16s;box-shadow:var(--shadow-sm);text-decoration:none;display:inline-flex;align-items:center;}
-.btn-light:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);}
-.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px;padding-top:28px;border-top:1px solid var(--line);}
-.stat-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 14px;box-shadow:var(--shadow-sm);}
-.stat-n{font-family:var(--display);font-size:22px;font-weight:700;letter-spacing:-0.025em;color:var(--ink);}
-.stat-l{font-family:var(--mono);font-size:10.5px;font-weight:500;color:var(--mid);margin-top:3px;letter-spacing:0.04em;text-transform:uppercase;}
 
 /* Hero Right: Interactive 4-Layer Core Schematic */
 .hero-schematic{background:var(--dsurf);border:1px solid var(--dborder);border-radius:var(--radius-lg);padding:20px;box-shadow:var(--shadow-lg);color:#F8FAFC;}
 .hs-hdr{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--dborder);}
-.hs-title{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:0.06em;color:#93C5FD;text-transform:uppercase;}
-.hs-hint{font-family:var(--mono);font-size:10px;color:#64748B;}
+.hs-title{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:0.06em;color:#91efd4;text-transform:uppercase;}
+.hs-hint{font-family:var(--mono);font-size:10px;color:#50696d;}
 .hs-layers{display:flex;flex-direction:column;gap:8px;}
 .hs-layer{padding:13px 15px;border-radius:var(--radius-sm);border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.02);cursor:pointer;transition:all .16s;}
-.hs-layer:hover{border-color:rgba(96,165,250,0.4);background:rgba(255,255,255,0.04);}
-.hs-layer.active{border-color:#3B82F6;background:rgba(37,99,235,0.14);}
+.hs-layer:hover{border-color:rgba(103,225,189,0.4);background:rgba(255,255,255,0.04);}
+.hs-layer.active{border-color:#298776;background:rgba(0,104,93,0.14);}
 .hs-l-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;}
 .hs-l-name{font-family:var(--display);font-size:14px;font-weight:600;color:#fff;display:flex;align-items:center;gap:8px;}
-.hs-l-code{font-family:var(--mono);font-size:10px;font-weight:600;padding:2px 6px;border-radius:4px;background:rgba(59,130,246,0.2);color:#93C5FD;}
-.hs-l-tag{font-family:var(--mono);font-size:10px;color:#94A3B8;}
-.hs-l-sum{font-size:12.5px;color:#94A3B8;line-height:1.5;}
+.hs-l-code{font-family:var(--mono);font-size:10px;font-weight:600;padding:2px 6px;border-radius:4px;background:rgba(50,161,139,0.2);color:#91efd4;}
+.hs-l-tag{font-family:var(--mono);font-size:10px;color:#aec9ca;}
+.hs-l-sum{font-size:12.5px;color:#aec9ca;line-height:1.5;}
 .hs-l-drawer{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
-.hs-l-det{font-size:12px;color:#CBD5E1;line-height:1.5;flex:1;min-width:200px;}
-.hs-l-btn{font-family:var(--mono);font-size:10.5px;font-weight:600;padding:5px 10px;border-radius:4px;background:#2563EB;color:#fff;border:none;cursor:pointer;white-space:nowrap;}
+.hs-l-det{font-size:12px;color:#c3d6d2;line-height:1.5;flex:1;min-width:200px;}
+.hs-l-btn{font-family:var(--mono);font-size:10.5px;font-weight:600;padding:5px 10px;border-radius:4px;background:#00685d;color:#fff;border:none;cursor:pointer;white-space:nowrap;}
 
-/* ───── Sticky Sub-Navigation Tab Bar ───── */
-.tab-bar{position:sticky;top:64px;z-index:200;background:rgba(255,255,255,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:4px;padding:0 36px;}
-.tab-btn{font-family:var(--sans);font-size:13px;font-weight:600;padding:14px 18px;background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;color:var(--mid);transition:color .16s,border-color .16s;white-space:nowrap;}
-.tab-btn:hover{color:var(--ink);}
-.tab-btn.on{color:var(--accent);border-bottom-color:var(--accent);}
 
 /* ───── Shared Section Containers ───── */
 .sec,.mcp-sec,.uc-sec,.tools-sec{padding:72px 36px;}
@@ -302,7 +264,7 @@ h1 em{font-style:normal;color:var(--accent);}
 .agent-feats{display:flex;flex-direction:column;gap:10px;}
 .feat{padding:18px 20px;border-radius:var(--radius-md);background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:all .16s;box-shadow:var(--shadow-sm);}
 .feat:hover{border-color:var(--line-strong);}
-.feat.active{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,0.08),var(--shadow-md);}
+.feat.active{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,104,93,0.08),var(--shadow-md);}
 .feat-top{display:flex;align-items:center;justify-content:space-between;gap:10px;}
 .feat-left{display:flex;align-items:center;gap:10px;}
 .feat-code{font-family:var(--mono);font-size:11px;font-weight:600;padding:3px 7px;border-radius:4px;background:var(--cream);color:var(--mid);}
@@ -316,16 +278,16 @@ h1 em{font-style:normal;color:var(--accent);}
 .term{background:var(--dbg);border:1px solid var(--dborder);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-lg);}
 .term-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;background:var(--dsurf);border-bottom:1px solid var(--dborder);}
 .tdot{width:10px;height:10px;border-radius:50%;}
-.term-lbl{font-family:var(--mono);font-size:11px;font-weight:600;color:#94A3B8;margin-left:6px;letter-spacing:0.05em;}
+.term-lbl{font-family:var(--mono);font-size:11px;font-weight:600;color:#aec9ca;margin-left:6px;letter-spacing:0.05em;}
 .term-body{padding:20px;max-height:460px;overflow-y:auto;font-family:var(--mono);font-size:11.5px;line-height:1.75;}
-.tm-agent{color:#38BDF8;margin-bottom:8px;}
-.tm-lbl{color:#60A5FA;font-weight:600;margin-right:6px;}
+.tm-agent{color:#6bdbce;margin-bottom:8px;}
+.tm-lbl{color:#79e6cc;font-weight:600;margin-right:6px;}
 .tm-call{margin-bottom:4px;}
 .tm-tool{color:#FBBF24;font-weight:600;}
-.tm-tlbl{color:#94A3B8;margin-right:4px;}
-.tm-params{color:#94A3B8;font-size:10.5px;}
-.tm-res{margin:4px 0 10px 14px;padding:10px 12px;background:rgba(255,255,255,.03);border-left:2px solid #3B82F6;border-radius:0 6px 6px 0;}
-.tm-rlbl{color:#94A3B8;font-size:10px;margin-bottom:3px;}
+.tm-tlbl{color:#aec9ca;margin-right:4px;}
+.tm-params{color:#aec9ca;font-size:10.5px;}
+.tm-res{margin:4px 0 10px 14px;padding:10px 12px;background:rgba(255,255,255,.03);border-left:2px solid #298776;border-radius:0 6px 6px 0;}
+.tm-rlbl{color:#aec9ca;font-size:10px;margin-bottom:3px;}
 .tm-rval{color:#34D399;font-size:10.5px;}
 
 /* ───── Services & APIs Tab (Segmented + Filterable) ───── */
@@ -364,7 +326,7 @@ h1 em{font-style:normal;color:var(--accent);}
 .uc-steps{display:flex;flex-direction:column;gap:10px;}
 .uc-step{display:flex;gap:14px;padding:16px 18px;border-radius:var(--radius-md);background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:all .16s;box-shadow:var(--shadow-sm);}
 .uc-step:hover{border-color:var(--line-strong);}
-.uc-step.active{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,0.08),var(--shadow-md);}
+.uc-step.active{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,104,93,0.08),var(--shadow-md);}
 .step-circle{width:28px;height:28px;border-radius:7px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;font-weight:600;background:var(--cream);color:var(--mid);flex-shrink:0;}
 .uc-step.active .step-circle{background:var(--accent);color:#fff;border-color:var(--accent);}
 .uc-step.done .step-circle{background:#ECFDF5;color:#059669;border-color:#A7F3D0;}
@@ -377,7 +339,7 @@ h1 em{font-style:normal;color:var(--accent);}
 .code-topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--dsurf);border-bottom:1px solid var(--dborder);gap:10px;flex-wrap:wrap;}
 .cdots{display:flex;gap:6px;}
 .cdot{width:10px;height:10px;border-radius:50%;}
-.code-lbl{font-family:var(--mono);font-size:11px;font-weight:600;color:#94A3B8;}
+.code-lbl{font-family:var(--mono);font-size:11px;font-weight:600;color:#aec9ca;}
 .code-badge{font-family:var(--mono);font-size:10.5px;font-weight:600;padding:2px 8px;border:1px solid;border-radius:4px;}
 .code-scroll{padding:20px;overflow:auto;max-height:460px;}
 .code-scroll pre{font-family:var(--mono);font-size:12px;line-height:1.75;color:#34D399;white-space:pre;}
@@ -386,60 +348,60 @@ h1 em{font-style:normal;color:var(--accent);}
 .builds-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-bottom:28px;}
 .build-card{padding:20px;border-radius:var(--radius-md);background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:all .16s;box-shadow:var(--shadow-sm);}
 .build-card:hover{border-color:var(--line-strong);box-shadow:var(--shadow-md);}
-.build-card.active{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px rgba(37,99,235,0.1);}
+.build-card.active{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px rgba(0,104,93,0.1);}
 .build-card-name{font-family:var(--display);font-size:15.5px;font-weight:700;margin-bottom:6px;color:var(--ink);}
 .build-card-desc{font-size:12.5px;color:var(--ink-2);line-height:1.55;margin-bottom:12px;}
 .build-tags{display:flex;flex-wrap:wrap;gap:5px;}
 .build-tag{font-family:var(--mono);font-size:10px;font-weight:500;padding:2px 7px;border-radius:4px;background:var(--surface);border:1px solid var(--line);color:var(--mid);}
 .build-viewer{border:1px solid var(--dborder);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-lg);}
 .build-viewer-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--dborder);background:var(--dsurf);}
-.build-viewer-title{font-family:var(--mono);font-size:11.5px;font-weight:600;color:#E2E8F0;}
+.build-viewer-title{font-family:var(--mono);font-size:11.5px;font-weight:600;color:#d1e0db;}
 .build-viewer-badge{font-family:var(--mono);font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:4px;border:1px solid;}
 .build-viewer-code{background:var(--dbg);padding:24px;overflow-x:auto;}
-.build-viewer-code pre{font-family:var(--mono);font-size:12px;line-height:1.8;color:#E2E8F0;margin:0;white-space:pre;}
+.build-viewer-code pre{font-family:var(--mono);font-size:12px;line-height:1.8;color:#d1e0db;margin:0;white-space:pre;}
 
 /* ───── Architecture Tab (Interactive 3-Sub-Tab Inspector) ───── */
 .arch-full{padding:72px 36px;background:var(--dbg);color:#F8FAFC;}
 .arch-split{display:grid;grid-template-columns:1.15fr 0.85fr;gap:28px;align-items:start;}
 .arch-stack{display:flex;flex-direction:column;gap:8px;}
 .arch-row-card{padding:14px 18px;border-radius:var(--radius-md);border:1px solid var(--dborder);background:var(--dsurf);cursor:pointer;transition:all .16s;display:grid;grid-template-columns:130px 1fr;gap:16px;align-items:center;}
-.arch-row-card:hover{border-color:#334155;}
-.arch-row-card.active{border-color:#3B82F6;background:rgba(37,99,235,0.12);box-shadow:0 0 0 2px rgba(59,130,246,0.2);}
-.arch-lbl{font-family:var(--mono);font-size:11px;font-weight:600;color:#93C5FD;letter-spacing:0.05em;}
+.arch-row-card:hover{border-color:#38575c;}
+.arch-row-card.active{border-color:#298776;background:rgba(0,104,93,0.12);box-shadow:0 0 0 2px rgba(50,161,139,0.2);}
+.arch-lbl{font-family:var(--mono);font-size:11px;font-weight:600;color:#91efd4;letter-spacing:0.05em;}
 .arch-comps{display:flex;gap:6px;flex-wrap:wrap;}
-.arch-chip{font-family:var(--sans);font-size:11.5px;font-weight:500;padding:4px 10px;border-radius:5px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:#CBD5E1;}
-.arch-chip.hi{background:rgba(59,130,246,.15);border-color:rgba(59,130,246,.4);color:#93C5FD;}
-.arch-chip.blue{background:rgba(56,189,248,.12);border-color:rgba(56,189,248,.35);color:#38BDF8;}
+.arch-chip{font-family:var(--sans);font-size:11.5px;font-weight:500;padding:4px 10px;border-radius:5px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:#c3d6d2;}
+.arch-chip.hi{background:rgba(50,161,139,.15);border-color:rgba(50,161,139,.4);color:#91efd4;}
+.arch-chip.blue{background:rgba(56,189,248,.12);border-color:rgba(56,189,248,.35);color:#6bdbce;}
 .arch-chip.green{background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.35);color:#34D399;}
 .arch-chip.purple{background:rgba(129,140,248,.12);border-color:rgba(129,140,248,.35);color:#A5B4FC;}
 
 .arch-inspector{background:var(--dsurf);border:1px solid var(--dborder);border-radius:var(--radius-lg);padding:24px;position:sticky;top:128px;}
 .arch-domains{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;}
 .arch-domain{padding:18px;border-radius:var(--radius-md);border:1px solid var(--dborder);background:var(--dsurf);cursor:pointer;transition:border-color .16s;}
-.arch-domain:hover{border-color:#3B82F6;}
+.arch-domain:hover{border-color:#298776;}
 .arch-domain-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;}
 .arch-domain-name{font-family:var(--display);font-size:15px;font-weight:700;color:#F8FAFC;}
-.arch-domain-bian{font-family:var(--mono);font-size:10.5px;color:#60A5FA;margin-bottom:10px;}
+.arch-domain-bian{font-family:var(--mono);font-size:10.5px;color:#79e6cc;margin-bottom:10px;}
 .arch-domain-divider{height:1px;background:var(--dborder);margin-bottom:10px;}
 .arch-domain-caps{display:flex;flex-direction:column;gap:5px;}
-.arch-domain-cap{font-size:12.5px;color:#94A3B8;display:flex;align-items:flex-start;gap:6px;}
-.arch-domain-cap::before{content:'→';color:#38BDF8;flex-shrink:0;font-family:var(--mono);}
+.arch-domain-cap{font-size:12.5px;color:#aec9ca;display:flex;align-items:flex-start;gap:6px;}
+.arch-domain-cap::before{content:'→';color:#6bdbce;flex-shrink:0;font-family:var(--mono);}
 .arch-standards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;}
 .arch-std{padding:20px;border-radius:var(--radius-md);border:1px solid var(--dborder);background:var(--dsurf);}
 .arch-std-name{font-family:var(--display);font-size:16px;font-weight:700;color:#F8FAFC;margin-bottom:4px;}
-.arch-std-ver{font-family:var(--mono);font-size:11px;color:#38BDF8;margin-bottom:10px;}
-.arch-std-desc{font-size:13px;color:#94A3B8;line-height:1.6;}
+.arch-std-ver{font-family:var(--mono);font-size:11px;color:#6bdbce;margin-bottom:10px;}
+.arch-std-desc{font-size:13px;color:#aec9ca;line-height:1.6;}
 
 /* ───── Workbench Shared Styles (MCP & SDK Tabs) ───── */
 .workbench-shell{border:1px solid var(--dborder);border-radius:var(--radius-lg);overflow:hidden;background:var(--dbg);box-shadow:var(--shadow-lg);}
 .workbench-tabs{display:flex;background:var(--dsurf);border-bottom:1px solid var(--dborder);overflow-x:auto;}
-.wb-tab{font-family:var(--mono);font-size:11.5px;font-weight:600;padding:12px 18px;background:none;border:none;border-bottom:2px solid transparent;color:#94A3B8;cursor:pointer;white-space:nowrap;transition:all .15s;}
+.wb-tab{font-family:var(--mono);font-size:11.5px;font-weight:600;padding:12px 18px;background:none;border:none;border-bottom:2px solid transparent;color:#aec9ca;cursor:pointer;white-space:nowrap;transition:all .15s;}
 .wb-tab:hover{color:#F8FAFC;}
-.wb-tab.on{color:#60A5FA;border-bottom-color:#3B82F6;background:rgba(59,130,246,0.08);}
-.wb-info-bar{padding:10px 18px;background:#0C1322;border-bottom:1px solid var(--dborder);display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12.5px;color:#94A3B8;flex-wrap:wrap;}
+.wb-tab.on{color:#79e6cc;border-bottom-color:#298776;background:rgba(50,161,139,0.08);}
+.wb-info-bar{padding:10px 18px;background:#0a2932;border-bottom:1px solid var(--dborder);display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12.5px;color:#aec9ca;flex-wrap:wrap;}
 .mcp-code{background:var(--dbg);padding:20px;font-family:var(--mono);font-size:12px;line-height:1.75;color:#34D399;overflow-x:auto;white-space:pre;}
-.mcp-copy-btn{position:absolute;top:10px;right:10px;font-family:var(--mono);font-size:10.5px;font-weight:600;padding:5px 11px;border-radius:5px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:#CBD5E1;cursor:pointer;transition:all .15s;}
-.mcp-copy-btn:hover{background:#2563EB;border-color:#3B82F6;color:#fff;}
+.mcp-copy-btn{position:absolute;top:10px;right:10px;font-family:var(--mono);font-size:10.5px;font-weight:600;padding:5px 11px;border-radius:5px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:#c3d6d2;cursor:pointer;transition:all .15s;}
+.mcp-copy-btn:hover{background:#00685d;border-color:#298776;color:#fff;}
 .mcp-tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;}
 .mcp-tool{padding:16px 18px;border-radius:var(--radius-md);border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow-sm);transition:all .15s;}
 .mcp-tool.expanded{border-color:var(--accent);box-shadow:var(--shadow-md);}
@@ -480,66 +442,66 @@ h1 em{font-style:normal;color:var(--accent);}
 .console-wrap,.obs-wrap{position:fixed;inset:0;background:var(--dbg);z-index:600;display:flex;flex-direction:column;color:#F8FAFC;}
 .console-top,.obs-top{display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:56px;background:var(--dsurf);border-bottom:1px solid var(--dborder);flex-shrink:0;}
 .console-logo,.obs-logo{font-family:var(--display);font-size:16px;font-weight:700;letter-spacing:-0.025em;color:#fff;}
-.console-logo span,.obs-logo span{color:#60A5FA;}
-.console-sub,.obs-sub{font-family:var(--mono);font-size:11px;font-weight:500;color:#94A3B8;margin-left:10px;letter-spacing:0.05em;text-transform:uppercase;}
-.console-x{font-family:var(--mono);font-size:11px;font-weight:600;padding:6px 14px;border-radius:var(--radius-sm);background:rgba(255,255,255,.06);border:1px solid #334155;color:#CBD5E1;cursor:pointer;transition:all .15s;}
+.console-logo span,.obs-logo span{color:#79e6cc;}
+.console-sub,.obs-sub{font-family:var(--mono);font-size:11px;font-weight:500;color:#aec9ca;margin-left:10px;letter-spacing:0.05em;text-transform:uppercase;}
+.console-x{font-family:var(--mono);font-size:11px;font-weight:600;padding:6px 14px;border-radius:var(--radius-sm);background:rgba(255,255,255,.06);border:1px solid #38575c;color:#c3d6d2;cursor:pointer;transition:all .15s;}
 .console-x:hover{background:#EF4444;border-color:#EF4444;color:#fff;}
 .console-inner{display:flex;flex:1;overflow:hidden;}
 .console-sidebar{width:225px;flex-shrink:0;border-right:1px solid var(--dborder);overflow-y:auto;background:var(--dbg);}
-.csb-lbl{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:0.08em;color:#64748B;padding:14px 16px 6px;text-transform:uppercase;}
+.csb-lbl{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:0.08em;color:#50696d;padding:14px 16px 6px;text-transform:uppercase;}
 .csb-item{padding:10px 16px;cursor:pointer;transition:background .15s;display:flex;align-items:center;gap:10px;border-left:2px solid transparent;}
 .csb-item:hover{background:rgba(255,255,255,.03);}
-.csb-item.on{background:rgba(37,99,235,.15);border-left-color:#3B82F6;}
+.csb-item.on{background:rgba(0,104,93,.15);border-left-color:#298776;}
 .csb-icon{font-family:var(--mono);font-size:10px;font-weight:600;padding:2px 5px;border-radius:4px;background:rgba(255,255,255,0.06);}
-.csb-name{font-family:var(--sans);font-size:12.5px;font-weight:500;color:#CBD5E1;}
+.csb-name{font-family:var(--sans);font-size:12.5px;font-weight:500;color:#c3d6d2;}
 .csb-item.on .csb-name{color:#fff;font-weight:600;}
 .console-main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0;}
-.ep-bar{padding:10px 16px;border-bottom:1px solid var(--dborder);display:flex;gap:6px;flex-wrap:wrap;background:#0C1322;flex-shrink:0;}
-.ep-btn{font-family:var(--mono);font-size:11px;padding:5px 10px;border-radius:5px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:#94A3B8;cursor:pointer;transition:all .15s;display:flex;gap:6px;align-items:center;}
+.ep-bar{padding:10px 16px;border-bottom:1px solid var(--dborder);display:flex;gap:6px;flex-wrap:wrap;background:#0a2932;flex-shrink:0;}
+.ep-btn{font-family:var(--mono);font-size:11px;padding:5px 10px;border-radius:5px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:#aec9ca;cursor:pointer;transition:all .15s;display:flex;gap:6px;align-items:center;}
 .ep-btn:hover{background:rgba(255,255,255,.08);color:#F8FAFC;}
-.ep-btn.on{background:rgba(37,99,235,.2);border-color:#3B82F6;color:#fff;}
+.ep-btn.on{background:rgba(0,104,93,.2);border-color:#298776;color:#fff;}
 .em{font-size:9.5px;font-weight:700;padding:1px 5px;border-radius:3px;}
 .em-GET{background:rgba(16,185,129,.2);color:#34D399;}
-.em-POST{background:rgba(59,130,246,.25);color:#60A5FA;}
+.em-POST{background:rgba(50,161,139,.25);color:#79e6cc;}
 .em-PUT{background:rgba(245,158,11,.2);color:#FBBF24;}
 .workspace{flex:1;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;}
 .req-pane,.res-pane{display:flex;flex-direction:column;overflow:hidden;}
 .req-pane{border-right:1px solid var(--dborder);}
-.pane-hdr{padding:10px 16px;border-bottom:1px solid var(--dborder);font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:0.05em;color:#94A3B8;background:var(--dbg);flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:8px;}
-.url-row{display:flex;align-items:center;padding:10px 16px;border-bottom:1px solid var(--dborder);flex-shrink:0;background:#0C1322;gap:8px;}
+.pane-hdr{padding:10px 16px;border-bottom:1px solid var(--dborder);font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:0.05em;color:#aec9ca;background:var(--dbg);flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.url-row{display:flex;align-items:center;padding:10px 16px;border-bottom:1px solid var(--dborder);flex-shrink:0;background:#0a2932;gap:8px;}
 .url-method{font-family:var(--mono);font-size:11px;font-weight:600;padding:7px 10px;border-radius:5px;min-width:56px;text-align:center;}
 .um-GET{color:#34D399;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);}
-.um-POST{color:#60A5FA;background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.35);}
+.um-POST{color:#79e6cc;background:rgba(50,161,139,.15);border:1px solid rgba(50,161,139,.35);}
 .um-PUT{color:#FBBF24;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.3);}
-.url-path{flex:1;font-family:var(--mono);font-size:12px;background:rgba(255,255,255,.04);border:1px solid #334155;border-radius:5px;color:#F8FAFC;padding:7px 11px;outline:none;min-width:0;}
-.url-path:focus{border-color:#3B82F6;}
-.send{padding:7px 18px;border-radius:5px;background:#2563EB;color:#fff;font-family:var(--sans);font-size:12.5px;font-weight:600;border:none;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:background .15s;}
-.send:hover{background:#1D4ED8;}
+.url-path{flex:1;font-family:var(--mono);font-size:12px;background:rgba(255,255,255,.04);border:1px solid #38575c;border-radius:5px;color:#F8FAFC;padding:7px 11px;outline:none;min-width:0;}
+.url-path:focus{border-color:#298776;}
+.send{padding:7px 18px;border-radius:5px;background:#00685d;color:#fff;font-family:var(--sans);font-size:12.5px;font-weight:600;border:none;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:background .15s;}
+.send:hover{background:#004e47;}
 .send:disabled{opacity:.4;cursor:not-allowed;}
 .req-fields{flex:1;overflow-y:auto;}
 .field-section{border-bottom:1px solid var(--dborder);}
-.field-sec-hdr{padding:9px 16px;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:0.06em;color:#94A3B8;background:var(--dbg);display:flex;align-items:center;justify-content:space-between;cursor:pointer;}
+.field-sec-hdr{padding:9px 16px;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:0.06em;color:#aec9ca;background:var(--dbg);display:flex;align-items:center;justify-content:space-between;cursor:pointer;}
 .field{padding:8px 16px;display:flex;flex-direction:column;gap:4px;}
-.field-lbl{font-family:var(--mono);font-size:10.5px;color:#94A3B8;}
-.field-inp{font-family:var(--mono);font-size:11.5px;background:rgba(255,255,255,.04);border:1px solid #334155;border-radius:5px;color:#E2E8F0;padding:6px 10px;outline:none;width:100%;}
-.field-inp:focus{border-color:#3B82F6;}
-.field-ta{font-family:var(--mono);font-size:12px;background:rgba(255,255,255,.03);border:1px solid #334155;border-radius:6px;color:#34D399;padding:12px;outline:none;width:100%;resize:none;line-height:1.6;}
-.field-ta:focus{border-color:#3B82F6;}
+.field-lbl{font-family:var(--mono);font-size:10.5px;color:#aec9ca;}
+.field-inp{font-family:var(--mono);font-size:11.5px;background:rgba(255,255,255,.04);border:1px solid #38575c;border-radius:5px;color:#d1e0db;padding:6px 10px;outline:none;width:100%;}
+.field-inp:focus{border-color:#298776;}
+.field-ta{font-family:var(--mono);font-size:12px;background:rgba(255,255,255,.03);border:1px solid #38575c;border-radius:6px;color:#34D399;padding:12px;outline:none;width:100%;resize:none;line-height:1.6;}
+.field-ta:focus{border-color:#298776;}
 .res-body{flex:1;overflow-y:auto;padding:16px;}
-.res-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:200px;color:#64748B;gap:8px;}
+.res-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:200px;color:#50696d;gap:8px;}
 .res-empty-icon{font-size:24px;}
 .res-empty-text{font-family:var(--mono);font-size:11.5px;letter-spacing:0.05em;}
 .res-meta{display:flex;gap:10px;margin-bottom:14px;align-items:center;flex-wrap:wrap;}
 .res-status{font-family:var(--mono);font-size:12px;font-weight:600;padding:3px 10px;border-radius:4px;background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.35);color:#34D399;}
 .res-status.err{background:rgba(239,68,68,.14);border-color:rgba(239,68,68,.4);color:#F87171;}
-.mode-toggle{display:inline-flex;border-radius:6px;border:1px solid #334155;background:var(--dbg);margin-left:14px;overflow:hidden;}
-.mode-btn{font-family:var(--mono);font-size:10.5px;font-weight:600;padding:5px 11px;background:transparent;border:none;color:#94A3B8;cursor:pointer;transition:all .15s;}
-.mode-btn.on-mock{background:rgba(59,130,246,.22);color:#60A5FA;}
+.mode-toggle{display:inline-flex;border-radius:6px;border:1px solid #38575c;background:var(--dbg);margin-left:14px;overflow:hidden;}
+.mode-btn{font-family:var(--mono);font-size:10.5px;font-weight:600;padding:5px 11px;background:transparent;border:none;color:#aec9ca;cursor:pointer;transition:all .15s;}
+.mode-btn.on-mock{background:rgba(50,161,139,.22);color:#79e6cc;}
 .mode-btn.on-live{background:rgba(16,185,129,.2);color:#34D399;}
-.res-time{font-family:var(--mono);font-size:11.5px;color:#94A3B8;}
+.res-time{font-family:var(--mono);font-size:11.5px;color:#aec9ca;}
 .res-json{font-family:var(--mono);font-size:12px;line-height:1.7;color:#34D399;white-space:pre-wrap;word-break:break-all;}
-.res-loading{display:flex;align-items:center;gap:10px;color:#60A5FA;font-family:var(--mono);font-size:12px;padding:18px 0;}
-.spinner{width:15px;height:15px;border:2px solid rgba(59,130,246,.2);border-top-color:#3B82F6;border-radius:50%;animation:spin .7s linear infinite;}
+.res-loading{display:flex;align-items:center;gap:10px;color:#79e6cc;font-family:var(--mono);font-size:12px;padding:18px 0;}
+.spinner{width:15px;height:15px;border:2px solid rgba(50,161,139,.2);border-top-color:#298776;border-radius:50%;animation:spin .7s linear infinite;}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* ───── Observability Styles ───── */
@@ -548,97 +510,89 @@ h1 em{font-style:normal;color:var(--accent);}
 .ldot{width:6px;height:6px;border-radius:50%;background:#10B981;animation:blink 1.5s infinite;}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
 .ltext{font-family:var(--mono);font-size:10.5px;font-weight:600;color:#34D399;}
-.pause-btn{font-family:var(--mono);font-size:11px;font-weight:600;padding:5px 12px;border-radius:var(--radius-sm);background:rgba(255,255,255,.05);border:1px solid #334155;color:#CBD5E1;cursor:pointer;transition:all .15s;}
-.pause-btn:hover,.pause-btn.paused{background:rgba(59,130,246,.18);border-color:#3B82F6;color:#60A5FA;}
+.pause-btn{font-family:var(--mono);font-size:11px;font-weight:600;padding:5px 12px;border-radius:var(--radius-sm);background:rgba(255,255,255,.05);border:1px solid #38575c;color:#c3d6d2;cursor:pointer;transition:all .15s;}
+.pause-btn:hover,.pause-btn.paused{background:rgba(50,161,139,.18);border-color:#298776;color:#79e6cc;}
 .obs-tabs{display:flex;background:var(--dsurf);border-bottom:1px solid var(--dborder);padding:0 24px;}
-.otab{padding:12px 18px;font-family:var(--mono);font-size:11.5px;font-weight:600;color:#94A3B8;cursor:pointer;border-bottom:2px solid transparent;background:none;border-top:none;border-left:none;border-right:none;transition:all .15s;}
+.otab{padding:12px 18px;font-family:var(--mono);font-size:11.5px;font-weight:600;color:#aec9ca;cursor:pointer;border-bottom:2px solid transparent;background:none;border-top:none;border-left:none;border-right:none;transition:all .15s;}
 .otab:hover{color:#F8FAFC;}
-.otab.on{color:#60A5FA;border-bottom-color:#3B82F6;}
+.otab.on{color:#79e6cc;border-bottom-color:#298776;}
 .obs-page{padding:20px 24px;overflow-y:auto;flex:1;}
 .kpi-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:18px;}
 .kpi{background:var(--dsurf);border:1px solid var(--dborder);border-radius:var(--radius-sm);padding:14px 16px;}
-.kpi-lbl{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:0.06em;color:#94A3B8;text-transform:uppercase;margin-bottom:6px;}
+.kpi-lbl{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:0.06em;color:#aec9ca;text-transform:uppercase;margin-bottom:6px;}
 .kpi-val{font-family:var(--display);font-size:22px;font-weight:700;letter-spacing:-0.02em;}
 .chart-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px;}
 .chart-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:16px;}
 .chart-card{background:var(--dsurf);border:1px solid var(--dborder);border-radius:var(--radius-sm);padding:16px;}
-.chart-hdr{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:0.06em;color:#94A3B8;text-transform:uppercase;margin-bottom:12px;}
+.chart-hdr{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:0.06em;color:#aec9ca;text-transform:uppercase;margin-bottom:12px;}
 .sess-table{background:var(--dsurf);border:1px solid var(--dborder);border-radius:var(--radius-sm);overflow:hidden;}
 .srow{display:grid;grid-template-columns:105px 120px 1fr 90px 80px 90px 160px;padding:10px 16px;border-bottom:1px solid rgba(255,255,255,.04);font-size:12px;align-items:center;cursor:pointer;transition:background .15s;}
 .srow:hover{background:rgba(255,255,255,.04);}
-.srow.on{background:rgba(37,99,235,.15);border-left:3px solid #3B82F6;}
-.srow-hdr{color:#94A3B8;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;cursor:default;background:#0C1322;}
-.srow-hdr:hover{background:#0C1322;}
-.srow.console-row{border-left:3px solid #38BDF8;}
+.srow.on{background:rgba(0,104,93,.15);border-left:3px solid #298776;}
+.srow-hdr{color:#aec9ca;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;cursor:default;background:#0a2932;}
+.srow-hdr:hover{background:#0a2932;}
+.srow.console-row{border-left:3px solid #6bdbce;}
 .sbadge{font-family:var(--mono);font-size:10px;font-weight:600;padding:2px 7px;border-radius:4px;}
 .sb-success{background:rgba(16,185,129,.12);color:#34D399;border:1px solid rgba(16,185,129,.3);}
 .sb-error{background:rgba(239,68,68,.12);color:#F87171;border:1px solid rgba(239,68,68,.3);}
 .sb-timeout{background:rgba(245,158,11,.12);color:#FBBF24;border:1px solid rgba(245,158,11,.3);}
 .trace-layout{display:grid;grid-template-columns:1fr 350px;gap:16px;}
 .trace-panel,.detail-panel,.span-panel{background:var(--dsurf);border:1px solid var(--dborder);border-radius:var(--radius-sm);overflow:hidden;}
-.panel-hdr{padding:11px 16px;border-bottom:1px solid var(--dborder);display:flex;align-items:center;justify-content:space-between;background:#0C1322;}
-.panel-hdr-lbl{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:0.06em;color:#94A3B8;text-transform:uppercase;}
-.panel-tid{font-family:var(--mono);font-size:10.5px;color:#60A5FA;}
+.panel-hdr{padding:11px 16px;border-bottom:1px solid var(--dborder);display:flex;align-items:center;justify-content:space-between;background:#0a2932;}
+.panel-hdr-lbl{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:0.06em;color:#aec9ca;text-transform:uppercase;}
+.panel-tid{font-family:var(--mono);font-size:10.5px;color:#79e6cc;}
 .trace-body{padding:16px;max-height:460px;overflow-y:auto;font-family:var(--mono);font-size:11.5px;line-height:1.8;}
 .tl{display:flex;gap:10px;margin-bottom:3px;}
-.tl-t{color:#64748B;width:54px;flex-shrink:0;font-size:10.5px;padding-top:1px;}
-.tl-sys{color:#CBD5E1;}
-.tl-auth{color:#38BDF8;}
-.tl-think{color:#94A3B8;}
+.tl-t{color:#50696d;width:54px;flex-shrink:0;font-size:10.5px;padding-top:1px;}
+.tl-sys{color:#c3d6d2;}
+.tl-auth{color:#6bdbce;}
+.tl-think{color:#aec9ca;}
 .tl-call{color:#FBBF24;}
 .tl-ret{color:#34D399;}
 .tl-done{color:#fff;font-weight:600;}
 .detail-sec{padding:14px 16px;border-bottom:1px solid var(--dborder);}
 .detail-sec:last-child{border-bottom:none;}
-.dlbl{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:0.08em;color:#94A3B8;text-transform:uppercase;margin-bottom:10px;}
+.dlbl{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:0.08em;color:#aec9ca;text-transform:uppercase;margin-bottom:10px;}
 .drow{display:flex;justify-content:space-between;margin-bottom:6px;gap:8px;}
-.dk{font-size:12px;color:#94A3B8;}
-.dv{font-family:var(--mono);font-size:11.5px;color:#E2E8F0;text-align:right;}
+.dk{font-size:12px;color:#aec9ca;}
+.dv{font-family:var(--mono);font-size:11.5px;color:#d1e0db;text-align:right;}
 .dv.gold{color:#FBBF24;}
 .dv.green{color:#34D399;}
-.dv.blue{color:#38BDF8;}
+.dv.blue{color:#6bdbce;}
 .dv.red{color:#F87171;}
 .tok-wrap{margin-top:8px;}
-.tok-row{display:flex;justify-content:space-between;font-size:11.5px;color:#94A3B8;margin-bottom:4px;}
+.tok-row{display:flex;justify-content:space-between;font-size:11.5px;color:#aec9ca;margin-bottom:4px;}
 .tok-track{height:6px;background:var(--dborder);border-radius:3px;overflow:hidden;}
 .tok-fill{height:100%;border-radius:3px;transition:width .5s;}
 .span-panel{margin-bottom:16px;}
 .span-body{padding:16px;overflow-x:auto;}
 .span-row{display:flex;align-items:center;margin-bottom:6px;min-width:520px;}
 .span-info{width:230px;flex-shrink:0;}
-.span-name{font-family:var(--mono);font-size:11.5px;color:#E2E8F0;}
+.span-name{font-family:var(--mono);font-size:11.5px;color:#d1e0db;}
 .span-svc{font-family:var(--mono);font-size:10px;font-weight:500;}
 .span-track{flex:1;position:relative;height:22px;}
-.span-bar{position:absolute;height:16px;top:3px;border-radius:3px;display:flex;align-items:center;padding:0 6px;font-family:var(--mono);font-size:9.5px;color:#090D16;font-weight:600;overflow:hidden;white-space:nowrap;min-width:4px;}
-.span-dur{font-family:var(--mono);font-size:10.5px;color:#94A3B8;width:52px;text-align:right;flex-shrink:0;}
+.span-bar{position:absolute;height:16px;top:3px;border-radius:3px;display:flex;align-items:center;padding:0 6px;font-family:var(--mono);font-size:9.5px;color:#061d25;font-weight:600;overflow:hidden;white-space:nowrap;min-width:4px;}
+.span-dur{font-family:var(--mono);font-size:10.5px;color:#aec9ca;width:52px;text-align:right;flex-shrink:0;}
 .attr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;padding:16px;}
 .attr-card{background:var(--dbg);border:1px solid var(--dborder);border-radius:6px;padding:12px;}
 .attr-name{font-family:var(--mono);font-size:11px;font-weight:600;margin-bottom:6px;}
 .attr-row{display:flex;justify-content:space-between;margin-bottom:3px;}
-.attr-k{font-size:11px;color:#94A3B8;}
-.attr-v{font-family:var(--mono);font-size:11px;color:#E2E8F0;}
+.attr-k{font-size:11px;color:#aec9ca;}
+.attr-v{font-family:var(--mono);font-size:11px;color:#d1e0db;}
 
-/* ───── Footer ───── */
-footer{max-width:1280px;margin:0 auto;padding:56px 36px 36px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:36px;}
-.footer-logo{font-family:var(--display);font-size:18px;font-weight:700;letter-spacing:-0.025em;margin-bottom:6px;color:var(--ink);}
-.footer-logo span{color:var(--accent);}
-.footer-tag{font-size:13px;color:var(--mid);}
-.footer-col-hdr{font-family:var(--mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink);margin-bottom:12px;}
-.footer-links{display:flex;flex-direction:column;gap:8px;}
+/* SDK resource links */
 .fl{font-size:13px;color:var(--mid);cursor:pointer;transition:color .16s;text-decoration:none;}
 .fl:hover{color:var(--accent);}
-.footer-bar{max-width:1280px;margin:0 auto;padding:20px 36px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-family:var(--mono);font-size:11.5px;color:var(--mid);}
 
-@media(max-width:1100px){.hero-container,.arch-split{grid-template-columns:1fr;}.chart-row-3{grid-template-columns:1fr 1fr;}.trace-layout{grid-template-columns:1fr;}}
-@media(max-width:900px){.agent-grid,.uc-grid{grid-template-columns:1fr;}.workspace{display:flex;flex-direction:column;overflow-y:auto;}.req-pane{border-right:none;border-bottom:1px solid var(--dborder);flex-shrink:0;}.res-pane{flex-shrink:0;min-height:240px;}.hero-stats{grid-template-columns:1fr 1fr;}}
-@media(max-width:768px){.nav{padding:0 18px;}.nav-links{display:none;}.tab-bar{padding:0 18px;overflow-x:auto;}.sec,.mcp-sec,.uc-sec,.tools-sec,.arch-full{padding:48px 18px;}.hero{padding:92px 18px 48px;}footer,.footer-bar{padding-left:18px;padding-right:18px;}.srow{grid-template-columns:85px 1fr 65px 60px;}.srow>*:nth-child(n+5){display:none;}}
+@media(max-width:1100px){.arch-split{grid-template-columns:1fr;}.chart-row-3{grid-template-columns:1fr 1fr;}.trace-layout{grid-template-columns:1fr;}}
+@media(max-width:900px){.agent-grid,.uc-grid{grid-template-columns:1fr;}.workspace{display:flex;flex-direction:column;overflow-y:auto;}.req-pane{border-right:none;border-bottom:1px solid var(--dborder);flex-shrink:0;}.res-pane{flex-shrink:0;min-height:240px;}}
+@media(max-width:768px){.sec,.mcp-sec,.uc-sec,.tools-sec,.arch-full{padding:48px 18px;}.srow{grid-template-columns:85px 1fr 65px 60px;}.srow>*:nth-child(n+5){display:none;}}
 `;
 
 export default function App() {
   const { token, setToken }        = useAuth();
   const [apiMode, setApiModeState] = useState(() => getApiMode());
-  const [activeTab, setActiveTab]  = useState("channel");
-  const tabBarRef                  = useRef(null);
+  const [activeTab, setActiveTab] = useState(route);
   const [modal, setModal]          = useState(null);
   const [modalTab, setModalTab]    = useState("ep");
   const [showConsole, setShowConsole] = useState(false);
@@ -650,7 +604,7 @@ export default function App() {
   const [svcViewMode, setSvcViewMode]   = useState("domains"); // "domains" | "tools" | "both"
   const [domCategory, setDomCategory]   = useState("all");
   const [expandedSvcTool, setExpandedSvcTool] = useState(null);
-  const [archSubTab, setArchSubTab]     = useState("stack"); // "stack" | "bian" | "standards"
+  const [archSubTab, setArchSubTab]     = useState("overview"); // "stack" | "bian" | "standards"
   const [selArchLayer, setSelArchLayer] = useState(0);
   const [showReqHeaders, setShowReqHeaders] = useState(false);
 
@@ -686,10 +640,39 @@ export default function App() {
     setApiModeState(nextMode);
   }
 
-  function switchTab(id) {
-    setActiveTab(id);
-    window.scrollTo({ top: (tabBarRef.current?.offsetTop ?? 0) - 64, behavior: "smooth" });
-  }
+  useEffect(() => {
+    function navigate() {
+      setActiveTab(route())
+      setModal(null)
+      setShowConsole(false)
+      setShowObs(false)
+    }
+    window.addEventListener("hashchange", navigate)
+    return () => window.removeEventListener("hashchange", navigate)
+  }, [])
+
+  useEffect(() => {
+    window.scrollTo({top: 0, behavior: "instant"})
+    document.getElementById("content").focus({preventScroll: true})
+    if (activeTab === "channel") setTermIdx(0)
+  }, [activeTab])
+
+  const dialogOpen = Boolean(modal || showConsole || showObs)
+  useEffect(() => {
+    if (!dialogOpen) return
+    const previous = document.activeElement
+    const dialog = document.querySelector('[role="dialog"]')
+    const site = document.getElementById("site")
+    site.inert = true
+    const overflow = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+    dialog.querySelector(".modal-x,.console-x")?.focus()
+    return () => {
+      site.inert = false
+      document.body.style.overflow = overflow
+      previous?.focus({preventScroll:true})
+    }
+  }, [modal, showConsole, showObs])
 
   useEffect(() => {
     function onKeyDown(e) {
@@ -704,11 +687,11 @@ export default function App() {
   }, [modal, showConsole, showObs]);
 
   useEffect(() => {
-    if (termIdx < CONVERSATION.length) {
+    if (activeTab === "channel" && termIdx < CONVERSATION.length) {
       const t = setTimeout(() => setTermIdx(i => i + 1), 620);
       return () => clearTimeout(t);
     }
-  }, [termIdx]);
+  }, [termIdx, activeTab]);
 
   useEffect(() => {
     if (termRef.current) termRef.current.scrollTop = termRef.current.scrollHeight;
@@ -851,7 +834,7 @@ export default function App() {
       fapiInteractionId: fapiId,
       prevHash: makeHex(64),
       rowHash: makeHex(64),
-      customer: apiMode === "live" ? "Aria Chen (PAR-ARIA · Live)" : "Aria Chen (PAR-ARIA · Console)",
+      customer: apiMode === "live" ? "Aria Chen (PAR-ARIA · Backend)" : "Aria Chen (PAR-ARIA · Console)",
       model: OBS_MODELS[0],
       tool: matchedTool.name,
       latency: res.latencyMs,
@@ -893,140 +876,11 @@ export default function App() {
     <>
       <style>{CSS}</style>
 
-      {/* ───── TOP NAVBAR ───── */}
-      <nav className="nav">
-        <div className="nav-brand" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
-          <div className="nav-mark">A<span>B</span></div>
-          <div className="nav-logo">agent<span>BANK</span></div>
-        </div>
-        <div className="nav-links">
-          <span className="nl" onClick={() => switchTab("channel")}>AI Channel</span>
-          <span className="nl" onClick={() => switchTab("usecase")}>Use Case</span>
-          <span className="nl" onClick={() => switchTab("services")}>Services &amp; APIs</span>
-          <span className="nl" onClick={() => switchTab("builds")}>Agent Builds</span>
-          <span className="nl" onClick={() => switchTab("arch")}>Architecture</span>
-          <span className="nl" onClick={() => switchTab("mcp")}>MCP Server</span>
-          <span className="nl" onClick={() => switchTab("sdk")}>SDK</span>
-          <a className="nl" href="/agentbank-executive-visuals.html" target="_blank" rel="noreferrer">Exec Briefing ↗</a>
-          <a className="nl" href="https://github.com/watsongm/agentbank" target="_blank" rel="noreferrer">GitHub ↗</a>
-        </div>
-        <div style={{ display: "flex", gap: 8 }}>
-          <button
-            className="nav-btn nav-btn-outline"
-            onClick={() => { setObsInitTab("metrics"); setObsInitSessId(null); setShowObs(true); }}
-          >
-            Observability
-          </button>
-          <button className="nav-btn" onClick={openConsole}>API Console →</button>
-        </div>
-      </nav>
-
-      {/* ───── 2-COLUMN HERO WITH INTERACTIVE CORE SCHEMATIC ───── */}
-      <section className="hero" id="top">
-        <div className="hero-grid" />
-        <div className="hero-container">
-          <div>
-            <div className="hero-tag">
-              <div className="hero-dot" />
-              AGENTBANK CORE · BIAN v12 · OPEN BANKING v3.1 · FAPI 2.0 · MCP 1.0
-            </div>
-            <h1>The <em>Agent First</em><br />Banking Platform</h1>
-            <p className="hero-p">
-              agentBANK combines the UK Open Banking v3.1 API standard with the BIAN v12 Service Domain capability model — exposing 10 core banking domains and 14 typed primitives to AI agents as a cryptographically audited customer channel.
-            </p>
-            <div className="btn-row">
-              <button className="btn-dark" onClick={() => switchTab("usecase")}>Explore Agent Use Case</button>
-              <button className="btn-light" onClick={openConsole}>Open API Console →</button>
-              <a className="btn-light" href="/agentbank-executive-visuals.html" target="_blank" rel="noreferrer">Executive Briefing ↗</a>
-            </div>
-            <div className="hero-stats">
-              {[
-                ["10", "BIAN v12 Domains"],
-                ["44", "OpenAPI Endpoints"],
-                ["14", "MCP & SDK Tools"],
-                ["FAPI 2.0", "DPoP + Hash Audit"],
-              ].map(([n, l]) => (
-                <div key={l} className="stat-card">
-                  <div className="stat-n">{n}</div>
-                  <div className="stat-l">{l}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Right Column: Interactive 4-Layer Architecture Schematic */}
-          <div className="hero-schematic">
-            <div className="hs-hdr">
-              <span className="hs-title">Interactive Core Stack Schematic</span>
-              <span className="hs-hint">Click any layer to surface specs</span>
-            </div>
-            <div className="hs-layers">
-              {HERO_LAYERS.map((layer, idx) => {
-                const isAct = heroLayerIdx === idx;
-                return (
-                  <div
-                    key={layer.code}
-                    className={`hs-layer ${isAct ? "active" : ""}`}
-                    onClick={() => setHeroLayerIdx(idx)}
-                  >
-                    <div className="hs-l-top">
-                      <div className="hs-l-name">
-                        <span className="hs-l-code">{layer.code}</span>
-                        <span>{layer.name}</span>
-                      </div>
-                      <span className="hs-l-tag">{layer.tag}</span>
-                    </div>
-                    <div className="hs-l-sum">{layer.summary}</div>
-                    {isAct && (
-                      <div className="hs-l-drawer">
-                        <div className="hs-l-det">{layer.detail}</div>
-                        <button
-                          type="button"
-                          className="hs-l-btn"
-                          onClick={e => {
-                            e.stopPropagation();
-                            if (layer.targetAction === "obs") {
-                              setObsInitTab("metrics");
-                              setObsInitSessId(null);
-                              setShowObs(true);
-                            } else if (layer.targetTab) {
-                              switchTab(layer.targetTab);
-                            }
-                          }}
-                        >
-                          {layer.ctaLabel}
-                        </button>
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ───── STICKY NAVIGATION TABS ───── */}
-      <div className="tab-bar" ref={tabBarRef}>
-        {[
-          { id: "channel",  label: "AI Channel" },
-          { id: "usecase",  label: "Use Case" },
-          { id: "services", label: "Services & APIs" },
-          { id: "builds",   label: "Agent Builds" },
-          { id: "arch",     label: "Architecture" },
-          { id: "mcp",      label: "MCP Server" },
-          { id: "sdk",      label: "SDK" },
-        ].map(t => (
-          <button
-            key={t.id}
-            className={`tab-btn ${activeTab === t.id ? "on" : ""}`}
-            onClick={() => switchTab(t.id)}
-          >
-            {t.label}
-          </button>
-        ))}
-      </div>
-
+      <div id="site">
+        <SiteNav page={activeTab} onConsole={openConsole}
+          onObserve={() => { setObsInitTab("metrics"); setObsInitSessId(null); setShowObs(true); }} />
+        <main id="content" tabIndex={-1}>
+          {activeTab === "home" && <Home />}
       {/* ───── TAB 1: AI CHANNEL (PROGRESSIVE ACCORDION + LIVE TERMINAL) ───── */}
       {activeTab === "channel" && (
         <section className="sec" id="agent">
@@ -1034,9 +888,9 @@ export default function App() {
             <div className="sec-hdr-split">
               <div>
                 <span className="sec-tag">PRIMARY AGENT CHANNEL</span>
-                <h2 className="sec-h">AI Agents as First-Class Banking Customers</h2>
+                <h2 className="sec-h">How assistants request bank services</h2>
                 <p className="sec-p" style={{ marginBottom: 0 }}>
-                  agentBANK exposes a deterministic tool-use layer allowing AI agents to authenticate, reason, and transact autonomously under explicit FAPI 2.0 customer consent.
+                  Explore how an assistant uses banking tools and how the reference bank checks a request. The conversation is simulated.
                 </p>
               </div>
               <div className="sec-meta-pill">
@@ -1052,7 +906,7 @@ export default function App() {
                     <div
                       key={f.code}
                       className={`feat ${isAct ? "active" : ""}`}
-                      onClick={() => setActivePillar(idx)}
+                      {...keyboardAction} onClick={() => setActivePillar(idx)}
                     >
                       <div className="feat-top">
                         <div className="feat-left">
@@ -1087,7 +941,7 @@ export default function App() {
                       borderRadius: 4,
                       background: "rgba(255,255,255,.06)",
                       border: "1px solid rgba(255,255,255,.15)",
-                      color: "#CBD5E1",
+                      color: "#c3d6d2",
                       cursor: "pointer",
                     }}
                     onClick={() => setTermIdx(0)}
@@ -1120,7 +974,7 @@ export default function App() {
                     </div>
                   ))}
                   {termIdx < CONVERSATION.length && (
-                    <span style={{ color: "#38BDF8", animation: "pulse 1s infinite" }}>▌</span>
+                    <span style={{ color: "#6bdbce", animation: "pulse 1s infinite" }}>▌</span>
                   )}
                 </div>
               </div>
@@ -1135,8 +989,8 @@ export default function App() {
           <div className="sec-inner">
             <div className="sec-hdr-split">
               <div>
-                <span className="sec-tag">END-TO-END WORKFLOW · 6 BIAN STEPS</span>
-                <h2 className="sec-h">Smart Savings Sweep Agent</h2>
+                <span className="sec-tag">SIMULATION · 6 STEPS</span>
+                <h2 className="sec-h">Savings walkthrough</h2>
                 <p className="sec-p" style={{ marginBottom: 0 }}>
                   A worked execution trace: an AI agent authenticates for Aria Chen (<code className="inline-code">PAR-ARIA</code>), analyses 90 days of transactions on <code className="inline-code">ACC-1829</code>, calculates a safe £120 sweep to <code className="inline-code">ACC-2041</code>, and subscribes to future salary webhooks.
                 </p>
@@ -1170,7 +1024,7 @@ export default function App() {
                     <div
                       key={s.id}
                       className={`uc-step ${isAct ? "active" : ""} ${isDone ? "done" : ""}`}
-                      onClick={() => setUcStep(i)}
+                      {...keyboardAction} onClick={() => setUcStep(i)}
                     >
                       <div className="step-circle">{isDone ? "✓" : `0${s.id}`}</div>
                       <div className="step-body">
@@ -1198,7 +1052,7 @@ export default function App() {
                   <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                     <span
                       className="code-badge"
-                      style={{ borderColor: AGENT_STEPS[ucStep].color, color: "#93C5FD" }}
+                      style={{ borderColor: AGENT_STEPS[ucStep].color, color: "#91efd4" }}
                     >
                       {AGENT_STEPS[ucStep].icon} · {AGENT_STEPS[ucStep].domain}
                     </span>
@@ -1211,7 +1065,7 @@ export default function App() {
                         fontWeight: 600,
                         padding: "5px 11px",
                         borderRadius: 5,
-                        background: "#2563EB",
+                        background: "#00685d",
                         border: "none",
                         color: "#fff",
                         cursor: "pointer",
@@ -1237,7 +1091,7 @@ export default function App() {
             <div className="sec-hdr-split" style={{ marginBottom: 24 }}>
               <div>
                 <span className="sec-tag">BIAN v12 SERVICE LANDSCAPE &amp; TOOL REGISTRY</span>
-                <h2 className="sec-h">Complete Banking Capability Model</h2>
+                <h2 className="sec-h">Services and APIs</h2>
                 <p className="sec-p" style={{ marginBottom: 0 }}>
                   Every domain implements both Open Banking v3.1 and the canonical BIAN v12 Service Domain interface. Filter by banking vertical or switch between Service Domains and Agent Tool Primitives.
                 </p>
@@ -1246,24 +1100,27 @@ export default function App() {
 
             {/* Progressive Disclosure Filter & View Switcher Bar */}
             <div className="filter-bar">
-              <div className="seg-group" role="tablist" aria-label="Services view switcher">
+              <div className="seg-group" role="group" aria-label="Services view switcher">
                 <button
                   type="button"
                   className={`seg-btn ${svcViewMode === "domains" ? "on" : ""}`}
+                  aria-pressed={svcViewMode === "domains"}
                   onClick={() => setSvcViewMode("domains")}
                 >
-                  10 BIAN Service Domains ({filteredDomains.length})
+                  BIAN domains ({filteredDomains.length})
                 </button>
                 <button
                   type="button"
                   className={`seg-btn ${svcViewMode === "tools" ? "on" : ""}`}
+                  aria-pressed={svcViewMode === "tools"}
                   onClick={() => setSvcViewMode("tools")}
                 >
-                  14 Agent Tool Primitives ({filteredTools.length})
+                  Agent tools ({filteredTools.length})
                 </button>
                 <button
                   type="button"
                   className={`seg-btn ${svcViewMode === "both" ? "on" : ""}`}
+                  aria-pressed={svcViewMode === "both"}
                   onClick={() => setSvcViewMode("both")}
                 >
                   Combined View
@@ -1297,7 +1154,7 @@ export default function App() {
                   <div
                     key={d.id}
                     className="svc-card"
-                    onClick={() => { setModal(d.id); setModalTab("ep"); }}
+                    {...keyboardAction} onClick={() => { setModal(d.id); setModalTab("ep"); }}
                   >
                     <div>
                       <div className="svc-card-top">
@@ -1393,9 +1250,9 @@ export default function App() {
               <div className="sec-hdr-split">
                 <div>
                   <span className="sec-tag">REFERENCE BLUEPRINTS · 5 RECIPES</span>
-                  <h2 className="sec-h">Composable Agent Build Recipes</h2>
+                  <h2 className="sec-h">Agent recipes</h2>
                   <p className="sec-p" style={{ marginBottom: 0 }}>
-                    Production-ready blueprints wiring agentBANK primitives into autonomous workflows across lending, fraud prevention, wealth management, and bill automation.
+                    See how an agent could combine bank services to check loan eligibility, flag fraud, rebalance investments or pay a bill.
                   </p>
                 </div>
               </div>
@@ -1405,7 +1262,7 @@ export default function App() {
                   <div
                     key={b.id}
                     className={`build-card ${selBuild === b.id ? "active" : ""}`}
-                    onClick={() => setSelBuild(b.id)}
+                    {...keyboardAction} onClick={() => setSelBuild(b.id)}
                   >
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
                       <span className="dom-code-pill" style={{ color: b.color }}>{b.icon}</span>
@@ -1427,7 +1284,7 @@ export default function App() {
                   <div className="build-viewer-bar">
                     <span className="build-viewer-title">{build.icon} · {build.name.toUpperCase()}</span>
                     <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
-                      <span className="build-viewer-badge" style={{ borderColor: "#3B82F6", color: "#93C5FD" }}>
+                      <span className="build-viewer-badge" style={{ borderColor: "#298776", color: "#91efd4" }}>
                         Primary Domain: {build.tags[0]}
                       </span>
                       <button
@@ -1439,7 +1296,7 @@ export default function App() {
                           fontWeight: 600,
                           padding: "5px 11px",
                           borderRadius: 5,
-                          background: "#2563EB",
+                          background: "#00685d",
                           color: "#fff",
                           border: "none",
                           cursor: "pointer",
@@ -1465,21 +1322,22 @@ export default function App() {
           <div className="sec-inner">
             <div className="sec-hdr-split">
               <div>
-                <span className="sec-tag" style={{ background: "rgba(37,99,235,0.2)", borderColor: "rgba(59,130,246,0.4)", color: "#93C5FD" }}>
+                <span className="sec-tag" style={{ background: "rgba(0,104,93,0.2)", borderColor: "rgba(50,161,139,0.4)", color: "#91efd4" }}>
                   REFERENCE ARCHITECTURE
                 </span>
-                <h2 className="sec-h" style={{ color: "#F8FAFC" }}>agentBANK System Architecture</h2>
-                <p style={{ fontSize: 15.5, color: "#94A3B8", lineHeight: 1.65, maxWidth: 640 }}>
+                <h2 className="sec-h" style={{ color: "#F8FAFC" }}>System architecture</h2>
+                <p style={{ fontSize: 15.5, color: "#aec9ca", lineHeight: 1.65, maxWidth: 640 }}>
                   Explore how AI clients, the Model Context Protocol server, the FAPI 2.0 security gateway, and the 10 BIAN v12 Service Domains interact from natural language intent to PostgreSQL ledger settlement.
                 </p>
               </div>
 
               {/* Sub-Tab Selector for Progressive Disclosure */}
-              <div style={{ display: "inline-flex", background: "#0F172A", padding: 4, borderRadius: 8, border: "1px solid #1E293B" }}>
+              <div style={{ display: "inline-flex", background: "#0b303a", padding: 4, borderRadius: 8, border: "1px solid #244953" }}>
                 {[
-                  ["stack", "01 · Interactive 7-Layer Stack"],
-                  ["bian", "02 · BIAN Capability Matrix"],
-                  ["standards", "03 · Standards & Security"],
+                  ["overview", "Overview"],
+                  ["stack", "Seven layers"],
+                  ["bian", "BIAN domains"],
+                  ["standards", "Standards & security"],
                 ].map(([id, lbl]) => (
                   <button
                     key={id}
@@ -1492,8 +1350,8 @@ export default function App() {
                       padding: "8px 14px",
                       borderRadius: 6,
                       border: "none",
-                      background: archSubTab === id ? "#2563EB" : "transparent",
-                      color: archSubTab === id ? "#fff" : "#94A3B8",
+                      background: archSubTab === id ? "#00685d" : "transparent",
+                      color: archSubTab === id ? "#fff" : "#aec9ca",
                       cursor: "pointer",
                       transition: "all 0.15s",
                     }}
@@ -1503,7 +1361,56 @@ export default function App() {
                 ))}
               </div>
             </div>
-
+            {archSubTab === "overview" && (
+          <div className="hero-schematic">
+            <div className="hs-hdr">
+              <span className="hs-title">Interactive Core Stack Schematic</span>
+              <span className="hs-hint">Select a layer for details</span>
+            </div>
+            <div className="hs-layers">
+              {HERO_LAYERS.map((layer, idx) => {
+                const isAct = heroLayerIdx === idx;
+                return (
+                  <div
+                    key={layer.code}
+                    className={`hs-layer ${isAct ? "active" : ""}`}
+                  >
+                    <div {...keyboardAction} aria-expanded={isAct} onClick={() => setHeroLayerIdx(idx)}>
+                      <div className="hs-l-top">
+                        <div className="hs-l-name">
+                          <span className="hs-l-code">{layer.code}</span>
+                          <span>{layer.name}</span>
+                        </div>
+                        <span className="hs-l-tag">{layer.tag}</span>
+                      </div>
+                      <div className="hs-l-sum">{layer.summary}</div>
+                    </div>
+                    {isAct && (
+                      <div className="hs-l-drawer">
+                        <div className="hs-l-det">{layer.detail}</div>
+                        <button
+                          type="button"
+                          className="hs-l-btn"
+                          onClick={() => {
+                            if (layer.targetAction === "obs") {
+                              setObsInitTab("metrics");
+                              setObsInitSessId(null);
+                              setShowObs(true);
+                            } else if (layer.targetTab) {
+                              location.hash = layer.targetTab;
+                            }
+                          }}
+                        >
+                          {layer.ctaLabel}
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+            )}
             {/* Sub-Tab 1: Interactive 7-Layer Stack + Inspector */}
             {archSubTab === "stack" && (() => {
               const activeL = ARCH_STACK_LAYERS[selArchLayer] || ARCH_STACK_LAYERS[0];
@@ -1514,10 +1421,10 @@ export default function App() {
                       <div
                         key={row.l}
                         className={`arch-row-card ${selArchLayer === idx ? "active" : ""}`}
-                        onClick={() => setSelArchLayer(idx)}
+                        {...keyboardAction} onClick={() => setSelArchLayer(idx)}
                       >
                         <div>
-                          <div style={{ fontFamily: "var(--mono)", fontSize: 10, color: "#64748B" }}>{row.code}</div>
+                          <div style={{ fontFamily: "var(--mono)", fontSize: 10, color: "#50696d" }}>{row.code}</div>
                           <div className="arch-lbl">{row.l}</div>
                         </div>
                         <div className="arch-comps">
@@ -1531,24 +1438,24 @@ export default function App() {
 
                   <aside className="arch-inspector">
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
-                      <span style={{ fontFamily: "var(--mono)", fontSize: 11, fontWeight: 600, color: "#60A5FA" }}>
+                      <span style={{ fontFamily: "var(--mono)", fontSize: 11, fontWeight: 600, color: "#79e6cc" }}>
                         {activeL.code} · {activeL.l}
                       </span>
-                      <span style={{ fontFamily: "var(--mono)", fontSize: 10.5, padding: "2px 8px", borderRadius: 4, background: "rgba(56,189,248,0.12)", color: "#38BDF8" }}>
+                      <span style={{ fontFamily: "var(--mono)", fontSize: 10.5, padding: "2px 8px", borderRadius: 4, background: "rgba(56,189,248,0.12)", color: "#6bdbce" }}>
                         {activeL.std}
                       </span>
                     </div>
                     <h3 style={{ fontFamily: "var(--display)", fontSize: 20, fontWeight: 700, color: "#fff", marginBottom: 10 }}>
                       {activeL.l} Specification
                     </h3>
-                    <p style={{ fontSize: 13.5, color: "#94A3B8", lineHeight: 1.6, marginBottom: 20 }}>
+                    <p style={{ fontSize: 13.5, color: "#aec9ca", lineHeight: 1.6, marginBottom: 20 }}>
                       {activeL.summary}
                     </p>
                     <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 20 }}>
                       {activeL.specs.map(([k, v]) => (
-                        <div key={k} style={{ padding: "10px 12px", borderRadius: 6, background: "#090D16", border: "1px solid #1E293B", display: "flex", justifyContent: "space-between", gap: 12 }}>
-                          <span style={{ fontFamily: "var(--mono)", fontSize: 11, color: "#64748B" }}>{k}</span>
-                          <span style={{ fontFamily: "var(--mono)", fontSize: 11.5, color: "#E2E8F0", textAlign: "right" }}>{v}</span>
+                        <div key={k} style={{ padding: "10px 12px", borderRadius: 6, background: "#061d25", border: "1px solid #244953", display: "flex", justifyContent: "space-between", gap: 12 }}>
+                          <span style={{ fontFamily: "var(--mono)", fontSize: 11, color: "#50696d" }}>{k}</span>
+                          <span style={{ fontFamily: "var(--mono)", fontSize: 11.5, color: "#d1e0db", textAlign: "right" }}>{v}</span>
                         </div>
                       ))}
                     </div>
@@ -1565,7 +1472,7 @@ export default function App() {
                         className="console-x"
                         onClick={() => setShowObs(true)}
                       >
-                        Inspect Live Telemetry →
+                        Inspect telemetry →
                       </button>
                     </div>
                   </aside>
@@ -1580,11 +1487,11 @@ export default function App() {
                   <div
                     key={d.id}
                     className="arch-domain"
-                    onClick={() => { setModal(d.id); setModalTab("ep"); }}
+                    {...keyboardAction} onClick={() => { setModal(d.id); setModalTab("ep"); }}
                   >
                     <div className="arch-domain-top">
                       <div className="arch-domain-name">{d.name}</div>
-                      <span style={{ fontFamily: "var(--mono)", fontSize: 10.5, padding: "2px 7px", borderRadius: 4, background: "rgba(59,130,246,0.15)", color: "#93C5FD" }}>
+                      <span style={{ fontFamily: "var(--mono)", fontSize: 10.5, padding: "2px 7px", borderRadius: 4, background: "rgba(50,161,139,0.15)", color: "#91efd4" }}>
                         {d.icon}
                       </span>
                     </div>
@@ -1596,10 +1503,10 @@ export default function App() {
                       ))}
                     </div>
                     <div style={{ marginTop: 14, display: "flex", gap: 8, flexWrap: "wrap" }}>
-                      <span style={{ fontFamily: "var(--mono)", fontSize: 10, padding: "2px 7px", borderRadius: 4, background: "rgba(255,255,255,.05)", color: "#94A3B8" }}>
+                      <span style={{ fontFamily: "var(--mono)", fontSize: 10, padding: "2px 7px", borderRadius: 4, background: "rgba(255,255,255,.05)", color: "#aec9ca" }}>
                         {d.endpoints.length} endpoints
                       </span>
-                      <span style={{ fontFamily: "var(--mono)", fontSize: 10, padding: "2px 7px", borderRadius: 4, background: "rgba(56,189,248,.1)", color: "#38BDF8" }}>
+                      <span style={{ fontFamily: "var(--mono)", fontSize: 10, padding: "2px 7px", borderRadius: 4, background: "rgba(56,189,248,.1)", color: "#6bdbce" }}>
                         {d.caps.length} capabilities
                       </span>
                     </div>
@@ -1635,54 +1542,9 @@ export default function App() {
       {activeTab === "mcp" && <McpTab tools={TOOLS} domains={DOMAINS} onTryTool={openConsoleForTool} />}
       {activeTab === "sdk" && <SdkTab onTryTool={openConsoleForTool} />}
 
-      {/* ───── FOOTER ───── */}
-      <footer>
-        <div>
-          <div className="footer-logo">agent<span>BANK</span></div>
-          <div className="footer-tag">BIAN v12 · Open Banking v3.1 · AI-Native Reference Core Banking Platform</div>
-        </div>
-        <div>
-          <div className="footer-col-hdr">API Standards</div>
-          <div className="footer-links">
-            <a className="fl" href="https://standards.openbanking.org.uk/api-specifications/" target="_blank" rel="noreferrer">Open Banking v3.1 ↗</a>
-            <a className="fl" href="https://bian.org/servicelandscape/" target="_blank" rel="noreferrer">BIAN v12 ↗</a>
-            <a className="fl" href="https://openid.net/specs/fapi-2_0-baseline.html" target="_blank" rel="noreferrer">FAPI 2.0 ↗</a>
-            <a className="fl" href="https://www.iso20022.org/" target="_blank" rel="noreferrer">ISO 20022 ↗</a>
-          </div>
-        </div>
-        <div>
-          <div className="footer-col-hdr">Service Domains</div>
-          <div className="footer-links">
-            <span className="fl" onClick={() => switchTab("services")}>Current Account (SD-02)</span>
-            <span className="fl" onClick={() => switchTab("services")}>Payment Execution (SD-03)</span>
-            <span className="fl" onClick={() => switchTab("services")}>Consumer Lending (SD-05)</span>
-            <span className="fl" onClick={() => switchTab("services")}>Investment Portfolio (SD-08)</span>
-          </div>
-        </div>
-        <div>
-          <div className="footer-col-hdr">Developer</div>
-          <div className="footer-links">
-            <span className="fl" onClick={openConsole}>Interactive API Console</span>
-            <span className="fl" onClick={() => setShowObs(true)}>Live Observability</span>
-            <span className="fl" onClick={() => switchTab("sdk")}>Agent SDK (@agentbank/sdk)</span>
-            <a className="fl" href="https://github.com/watsongm/agentbank/blob/main/openapi.yaml" target="_blank" rel="noreferrer">OpenAPI 3.1 Spec ↗</a>
-          </div>
-        </div>
-        <div>
-          <div className="footer-col-hdr">Platform</div>
-          <div className="footer-links">
-            <a className="fl" href="https://github.com/watsongm/agentbank" target="_blank" rel="noreferrer">GitHub Repository ↗</a>
-            <a className="fl" href="/agentbank-executive-visuals.html" target="_blank" rel="noreferrer">Executive Briefing Deck ↗</a>
-            <span className="fl" onClick={() => switchTab("mcp")}>MCP Server</span>
-            <span className="fl" onClick={() => switchTab("arch")}>System Architecture</span>
-          </div>
-        </div>
-      </footer>
-      <div className="footer-bar">
-        <span>© 2026 agentBANK Reference Implementation. Institutional sandbox environment.</span>
-        <span>Open Banking API v3.1 + BIAN Service Domain Model v12 + FAPI 2.0</span>
+      </main>
+      <SiteFooter />
       </div>
-
       {/* ───── DOMAIN INSPECTOR MODAL ───── */}
       {modalDomain && (
         <div
@@ -1774,21 +1636,21 @@ export default function App() {
           <div className="console-top">
             <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 6 }}>
               <div className="console-logo">agent<span>BANK</span></div>
-              <span className="console-sub">Interactive API Console</span>
+              <span className="console-sub">API console</span>
               <div className="mode-toggle" role="group" aria-label="API execution mode">
                 <button
                   type="button"
                   className={`mode-btn ${apiMode === "mock" ? "on-mock" : ""}`}
                   onClick={() => toggleMode("mock")}
                 >
-                  MOCK ENGINE
+                  Simulation
                 </button>
                 <button
                   type="button"
                   className={`mode-btn ${apiMode === "live" ? "on-live" : ""}`}
                   onClick={() => toggleMode("live")}
                 >
-                  LIVE BACKEND
+                  Backend API
                 </button>
               </div>
             </div>
@@ -1802,7 +1664,7 @@ export default function App() {
                 <div
                   key={d.id}
                   className={`csb-item ${cDomain === d.id ? "on" : ""}`}
-                  onClick={() => pickDomain(d.id)}
+                  {...keyboardAction} onClick={() => pickDomain(d.id)}
                 >
                   <span className="csb-icon" style={{ color: d.color }}>{d.icon}</span>
                   <span className="csb-name">{d.name}</span>
@@ -1831,7 +1693,7 @@ export default function App() {
                 <div className="req-pane">
                   <div className="pane-hdr">
                     <span>
-                      REQUEST ({apiMode.toUpperCase()}) · <span style={{ color: "#60A5FA" }}>{cDom?.bian}</span>
+                      REQUEST ({apiMode.toUpperCase()}) · <span style={{ color: "#79e6cc" }}>{cDom?.bian}</span>
                     </span>
                     <button
                       type="button"
@@ -1846,7 +1708,7 @@ export default function App() {
                         borderRadius: 4,
                         background: "rgba(255,255,255,.06)",
                         border: "1px solid rgba(255,255,255,.15)",
-                        color: cCopied === "curl" ? "#34D399" : "#CBD5E1",
+                        color: cCopied === "curl" ? "#34D399" : "#c3d6d2",
                         cursor: "pointer",
                       }}
                     >
@@ -1874,12 +1736,12 @@ export default function App() {
                       alignItems: "center",
                       gap: 6,
                       padding: "8px 16px",
-                      background: "#090D16",
+                      background: "#061d25",
                       borderBottom: "1px solid var(--dborder)",
                       flexWrap: "wrap",
                     }}
                   >
-                    <span style={{ fontFamily: "var(--mono)", fontSize: 9.5, color: "#64748B", letterSpacing: "0.06em" }}>
+                    <span style={{ fontFamily: "var(--mono)", fontSize: 9.5, color: "#b5d1d1", letterSpacing: "0.06em" }}>
                       SEED IDs:
                     </span>
                     {[
@@ -1904,7 +1766,7 @@ export default function App() {
                           background: cCopied === id ? "rgba(16,185,129,.18)" : "rgba(255,255,255,.04)",
                           border: "1px solid",
                           borderColor: cCopied === id ? "#10B981" : "rgba(255,255,255,.1)",
-                          color: cCopied === id ? "#34D399" : "#CBD5E1",
+                          color: cCopied === id ? "#34D399" : "#c3d6d2",
                           cursor: "pointer",
                         }}
                       >
@@ -1916,9 +1778,9 @@ export default function App() {
                   <div className="req-fields">
                     {/* Progressive Disclosure for FAPI Headers */}
                     <div className="field-section">
-                      <div className="field-sec-hdr" onClick={() => setShowReqHeaders(h => !h)}>
+                      <div className="field-sec-hdr" {...keyboardAction} onClick={() => setShowReqHeaders(h => !h)}>
                         <span>FAPI 2.0 &amp; AUTHENTICATION HEADERS</span>
-                        <span style={{ color: "#60A5FA" }}>{showReqHeaders ? "Hide ▴" : "Edit Headers ▾"}</span>
+                        <span style={{ color: "#79e6cc" }}>{showReqHeaders ? "Hide ▴" : "Edit Headers ▾"}</span>
                       </div>
                       {showReqHeaders && (
                         <div style={{ paddingBottom: 8 }}>
@@ -1965,10 +1827,10 @@ export default function App() {
                         <span>OPERATION SPECIFICATION</span>
                       </div>
                       <div style={{ padding: "12px 16px" }}>
-                        <div style={{ fontSize: 12.5, color: "#CBD5E1", lineHeight: 1.6 }}>{cEp?.d}</div>
-                        <div style={{ marginTop: 8, fontFamily: "var(--mono)", fontSize: 11, color: "#94A3B8" }}>
-                          PATH TEMPLATE: <span style={{ color: "#38BDF8" }}>{cEp?.p}</span> · REQUIRED SCOPE:{" "}
-                          <span style={{ color: "#60A5FA" }}>
+                        <div style={{ fontSize: 12.5, color: "#c3d6d2", lineHeight: 1.6 }}>{cEp?.d}</div>
+                        <div style={{ marginTop: 8, fontFamily: "var(--mono)", fontSize: 11, color: "#aec9ca" }}>
+                          PATH TEMPLATE: <span style={{ color: "#6bdbce" }}>{cEp?.p}</span> · REQUIRED SCOPE:{" "}
+                          <span style={{ color: "#79e6cc" }}>
                             {cDomain}:read{cEp?.m !== "GET" ? " " + cDomain + ":write" : ""}
                           </span>
                         </div>
@@ -1981,7 +1843,7 @@ export default function App() {
                   <div className="pane-hdr">
                     <span>RESPONSE PAYLOAD</span>
                     <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                      {cResp && <span style={{ color: "#94A3B8" }}>{cTime}ms</span>}
+                      {cResp && <span style={{ color: "#aec9ca" }}>{cTime}ms</span>}
                       {cResp && (
                         <button
                           type="button"
@@ -1993,7 +1855,7 @@ export default function App() {
                             borderRadius: 4,
                             background: "rgba(255,255,255,.06)",
                             border: "1px solid rgba(255,255,255,.15)",
-                            color: cCopied === "json" ? "#34D399" : "#CBD5E1",
+                            color: cCopied === "json" ? "#34D399" : "#c3d6d2",
                             cursor: "pointer",
                           }}
                         >
@@ -2037,7 +1899,7 @@ export default function App() {
                               borderRadius: 5,
                               background: "rgba(56,189,248,.14)",
                               border: "1px solid rgba(56,189,248,.4)",
-                              color: "#38BDF8",
+                              color: "#6bdbce",
                               cursor: "pointer",
                             }}
                           >

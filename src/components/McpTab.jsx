@@ -1,3 +1,4 @@
+import { keyboardAction } from "../Site.jsx"
 import { useState, useEffect, useRef } from "react";
 
 const CLAUDE_DESKTOP_CONFIG = `{
@@ -109,7 +110,7 @@ export default function McpTab({ tools, domains, onTryTool }) {
         <div className="sec-hdr-split">
           <div>
             <span className="sec-tag">MODEL CONTEXT PROTOCOL · MCP 1.0</span>
-            <h2 className="sec-h">agentBANK as an MCP Server</h2>
+            <h2 className="sec-h">MCP server</h2>
             <p className="sec-p" style={{ marginBottom: 0 }}>
               The reference MCP server (<code className="inline-code">mcp-server/index.js</code>) exposes all 14 agentBANK primitives over stdio JSON-RPC 2.0 transport with strict Zod schema validation and per-call FAPI consent overrides.
             </p>
@@ -127,7 +128,7 @@ export default function McpTab({ tools, domains, onTryTool }) {
             {[
               { id: "config", label: "01 · Claude Desktop Config" },
               { id: "server", label: "02 · Server Implementation" },
-              { id: "trace",  label: "03 · Live Stdio JSON-RPC Trace" },
+              { id: "trace",  label: "03 · Simulated JSON-RPC trace" },
               { id: "setup",  label: "04 · 5-Step Quickstart" },
             ].map(tab => (
               <button
@@ -146,7 +147,7 @@ export default function McpTab({ tools, domains, onTryTool }) {
           {workbenchTab === "config" && (
             <div className="wb-body">
               <div className="wb-info-bar">
-                <span>Add to <code style={{ color: "#93C5FD" }}>~/.claude/claude_desktop_config.json</code> to register all 14 banking tools with Claude Desktop or Cursor.</span>
+                <span>Add to <code style={{ color: "#91efd4" }}>~/.claude/claude_desktop_config.json</code> to register all 14 banking tools with Claude Desktop or Cursor.</span>
                 <button className="mcp-copy-btn" style={{ position: "static" }} onClick={() => copy("cfg", CLAUDE_DESKTOP_CONFIG)}>
                   {copied === "cfg" ? "✓ COPIED" : "COPY JSON"}
                 </button>
@@ -158,7 +159,7 @@ export default function McpTab({ tools, domains, onTryTool }) {
           {workbenchTab === "server" && (
             <div className="wb-body">
               <div className="wb-info-bar">
-                <span>Built on <code style={{ color: "#93C5FD" }}>@modelcontextprotocol/sdk</code> + Zod. Includes automatic UUIDv4 <code style={{ color: "#93C5FD" }}>x-fapi-interaction-id</code> and 5xx retry logic.</span>
+                <span>Built on <code style={{ color: "#91efd4" }}>@modelcontextprotocol/sdk</code> + Zod. Includes automatic UUIDv4 <code style={{ color: "#91efd4" }}>x-fapi-interaction-id</code> and 5xx retry logic.</span>
                 <button className="mcp-copy-btn" style={{ position: "static" }} onClick={() => copy("srv", SERVER_SNIPPET)}>
                   {copied === "srv" ? "✓ COPIED" : "COPY CODE"}
                 </button>
@@ -170,7 +171,7 @@ export default function McpTab({ tools, domains, onTryTool }) {
           {workbenchTab === "trace" && (
             <div className="wb-body">
               <div className="wb-info-bar">
-                <span>JSON-RPC 2.0 handshake and tool invocation stream between MCP Host and <code style={{ color: "#93C5FD" }}>agentbank</code> server:</span>
+                <span>JSON-RPC 2.0 handshake and tool invocation stream between MCP Host and <code style={{ color: "#91efd4" }}>agentbank</code> server:</span>
                 <button
                   type="button"
                   className="mcp-copy-btn"
@@ -180,16 +181,16 @@ export default function McpTab({ tools, domains, onTryTool }) {
                   ↺ REPLAY HANDSHAKE
                 </button>
               </div>
-              <div className="term-body" ref={termRef} style={{ maxHeight: 300, background: "#090D16" }}>
+              <div className="term-body" ref={termRef} style={{ maxHeight: 300, background: "#061d25" }}>
                 {MCP_HANDSHAKE.slice(0, msgIdx).map((m, i) => (
                   <div key={i} style={{ marginBottom: 10 }}>
-                    <div style={{ color: m.dir === "client" ? "#38BDF8" : "#34D399", fontSize: 10, fontWeight: 600, marginBottom: 2, letterSpacing: "0.06em" }}>
+                    <div style={{ color: m.dir === "client" ? "#6bdbce" : "#34D399", fontSize: 10, fontWeight: 600, marginBottom: 2, letterSpacing: "0.06em" }}>
                       {m.dir === "client" ? "▶ MCP CLIENT → SERVER" : "◀ MCP SERVER → CLIENT"}
                     </div>
-                    <div style={{ color: "#CBD5E1", fontSize: 11, wordBreak: "break-all", lineHeight: 1.6 }}>{m.text}</div>
+                    <div style={{ color: "#c3d6d2", fontSize: 11, wordBreak: "break-all", lineHeight: 1.6 }}>{m.text}</div>
                   </div>
                 ))}
-                {msgIdx < MCP_HANDSHAKE.length && <span style={{ color: "#38BDF8" }}>▌</span>}
+                {msgIdx < MCP_HANDSHAKE.length && <span style={{ color: "#6bdbce" }}>▌</span>}
               </div>
             </div>
           )}
@@ -256,7 +257,7 @@ export default function McpTab({ tools, domains, onTryTool }) {
                 <div key={t.name} className={`mcp-tool ${isExp ? "expanded" : ""}`}>
                   <div
                     style={{ cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 10 }}
-                    onClick={() => toggleToolExpand(t.name)}
+                    {...keyboardAction} onClick={() => toggleToolExpand(t.name)}
                   >
                     <div>
                       <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
