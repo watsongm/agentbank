@@ -3,7 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Banking starts with a goal · agentBANK executive briefing</title>
+    <title>
+      Bring your bank to the AI ecosystem · agentBANK executive briefing
+    </title>
     <style>
       :root {
         --ink: #092e38;
@@ -68,7 +70,6 @@
       footer,
       .flex,
       .controls,
-      .legend,
       .lane,
       .tools,
       .ports,
@@ -209,15 +210,6 @@
         letter-spacing: -0.02em;
         margin: 14px 0;
       }
-      .poster {
-        padding-bottom: 0;
-        background: #0c3943;
-      }
-      .poster svg {
-        display: block;
-        margin: 0 calc(-1 * clamp(22px, 2.45vw, 38px));
-        width: calc(100% + 2 * clamp(22px, 2.45vw, 38px));
-      }
       footer {
         margin-top: clamp(22px, 5vh, 58px);
         border-top: 1px solid var(--rule);
@@ -333,42 +325,6 @@
         margin-left: auto;
         text-align: right;
       }
-      .paper {
-        background: white;
-        border: 1px solid var(--rule);
-      }
-      .ticket {
-        border-radius: 12px;
-        padding: 18px;
-        background: var(--wash);
-        margin: 18px 0;
-      }
-      .ticket strong {
-        font-size: 24px;
-        white-space: nowrap;
-      }
-      .ticket .flex {
-        justify-content: space-between;
-      }
-      .ticket p {
-        margin-top: 8px;
-      }
-      .bar {
-        height: 16px;
-        border-radius: 5px;
-        display: flex;
-        overflow: hidden;
-        margin: 14px 0 10px;
-        background: #98d7c6;
-      }
-      .bar i {
-        width: 75%;
-        background: var(--sea);
-      }
-      .legend {
-        justify-content: space-between;
-        font-size: 15px;
-      }
       .pill {
         border-radius: 8px;
         padding: 12px 8px;
@@ -418,17 +374,6 @@
       .stack p {
         margin: 0;
       }
-      .study {
-        margin-top: 20px;
-        padding-top: 14px;
-        border-top: 1px solid var(--rule);
-        color: var(--sub);
-        font-size: 15px;
-        max-width: 49ch;
-      }
-      .study strong {
-        color: var(--sea);
-      }
       .stack small {
         text-align: center;
         margin-bottom: 12px;
@@ -441,45 +386,6 @@
       .choice {
         font-size: 14px;
         padding: 10px 14px;
-      }
-      .route {
-        padding-left: 3px;
-      }
-      .stop {
-        display: grid;
-        grid-template-columns: 36px 1fr;
-        gap: 15px;
-        position: relative;
-        padding-bottom: 18px;
-      }
-      .stop:last-child {
-        padding-bottom: 0;
-      }
-      .stop:not(:last-child):before {
-        position: absolute;
-        content: "";
-        background: #7dbcae;
-        top: 36px;
-        bottom: 0;
-        width: 2px;
-        left: 17px;
-      }
-      .stop span {
-        background: white;
-        width: 36px;
-        height: 36px;
-        line-height: 36px;
-        border-radius: 50%;
-        text-align: center;
-        color: var(--sea);
-        font-weight: bold;
-      }
-      .stop:last-child span {
-        background: var(--sea);
-        color: white;
-      }
-      .stop b {
-        font-size: 19px;
       }
       .step {
         align-items: start;
@@ -526,13 +432,6 @@
         }
         figure {
           padding: 23px;
-        }
-        .poster svg {
-          width: calc(100% + 46px);
-          margin: 0 -23px;
-        }
-        .poster {
-          padding-bottom: 0;
         }
         .line {
           margin: 18px 0;
@@ -615,13 +514,7 @@
           margin-top: 20px;
           border-radius: 16px;
         }
-        .poster {
-          padding-bottom: 0;
-        }
-        .poster svg {
-          margin: 0 -18px;
-          width: calc(100% + 36px);
-        }
+
         figure p {
           font-size: 15px;
         }
@@ -634,7 +527,6 @@
           width: 100%;
         }
         .lane span,
-        .legend,
         .pill,
         .stack > .flex,
         .band span {
@@ -644,7 +536,6 @@
           gap: 4px;
         }
         .case b,
-        .ticket strong,
         .band strong,
         .step b {
           font-size: 18px;
@@ -661,12 +552,6 @@
         }
         .choice {
           padding: 9px 11px;
-        }
-        .ticket {
-          padding: 12px;
-        }
-        .ticket .flex {
-          gap: 6px;
         }
         .step {
           gap: 12px;
@@ -712,6 +597,336 @@
           font-size: 42px;
         }
       }
+
+      .cover {
+        background: var(--ink);
+        color: white;
+        border-radius: 24px;
+        grid-template-columns: 46fr 54fr;
+        gap: 0;
+        padding: clamp(22px, 3vw, 50px);
+        overflow: hidden;
+      }
+      .cover h1 {
+        font-size: clamp(44px, 4.5vw, 68px);
+        letter-spacing: -0.045em;
+      }
+      .cover em,
+      .cover small {
+        color: var(--mint);
+      }
+      .cover p {
+        color: #e3f5f0;
+        font-size: clamp(18px, 1.45vw, 22px);
+      }
+      .cover .copy {
+        position: relative;
+        z-index: 1;
+      }
+      .constellation {
+        background: transparent;
+        padding: 0;
+        margin: 0;
+        overflow: visible;
+      }
+      .constellation svg {
+        display: block;
+        width: 100%;
+        overflow: visible;
+      }
+      .constellation text {
+        fill: var(--ink);
+        font:
+          700 20px Arial,
+          sans-serif;
+        text-anchor: middle;
+      }
+      .constellation .satellite {
+        font-size: 17px;
+        fill: white;
+      }
+      .constellation .label {
+        fill: var(--mint);
+        font-size: 14px;
+        letter-spacing: 2px;
+      }
+      .constellation .centre {
+        fill: white;
+        font:
+          32px Georgia,
+          serif;
+      }
+      .reach {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        border-top: 1px solid #50737b;
+        padding-top: 18px;
+        margin-top: 22px;
+        max-width: 480px;
+      }
+      .reach strong {
+        font:
+          clamp(40px, 4vw, 62px) / 1 Georgia,
+          serif;
+        white-space: nowrap;
+        color: var(--sun);
+        letter-spacing: -0.05em;
+      }
+      .reach span {
+        font-size: 15px;
+        color: #e3f5f0;
+        line-height: 1.4;
+      }
+      .showcase {
+        grid-template-columns: 1fr;
+        align-content: center;
+        gap: 20px;
+      }
+      .showcase h1 {
+        font-size: clamp(36px, 4vw, 57px);
+        margin: 12px 0;
+      }
+      .showcase .intro {
+        font-size: 19px;
+        max-width: 85ch;
+      }
+      .examples {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+      }
+      .examples figure {
+        padding: 24px;
+        background: #e0efe9;
+        border-top: 4px solid var(--sea);
+        border-radius: 0 0 16px 16px;
+      }
+      .examples figure:nth-child(2) {
+        background: #e6edf8;
+        border-color: #4a6996;
+      }
+      .examples figure:nth-child(3) {
+        background: #f6ebde;
+        border-color: #b0733b;
+      }
+      .examples h2 {
+        font-size: 23px;
+        letter-spacing: -0.04em;
+        margin: 0;
+      }
+      .examples .flex {
+        justify-content: space-between;
+      }
+      .examples .quote {
+        font-size: clamp(24px, 2vw, 30px);
+        margin: 16px 0 12px;
+      }
+      .examples p {
+        font-size: 16px;
+      }
+      .examples figure + figure {
+        margin: 0;
+      }
+      .case b {
+        font-size: 20px;
+      }
+      .stack .band span {
+        font-size: 16px;
+      }
+      .stack .line {
+        margin: 16px 0;
+      }
+      .stack p {
+        font-size: 16px;
+      }
+      .proof {
+        background: white;
+        border: 1px solid var(--rule);
+      }
+      .mix {
+        padding: clamp(18px, 2.2vw, 32px);
+        background: white;
+        border: 1px solid var(--rule);
+      }
+      #route {
+        display: grid;
+        gap: 8px;
+      }
+      .input {
+        display: grid;
+        grid-template-columns: 30% auto;
+        align-items: center;
+        padding: 12px 14px;
+        background: var(--wash);
+        border-radius: 10px;
+        gap: 12px;
+      }
+      .input b {
+        color: var(--sea);
+      }
+      .input:last-of-type {
+        background: #fff0dd;
+      }
+      .input:last-of-type b {
+        color: #80461f;
+      }
+      .join {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 2px;
+        height: 22px;
+        margin: auto;
+        background: var(--sea);
+      }
+      .result {
+        background: var(--ink);
+        color: white;
+        padding: 16px;
+        border-radius: 12px;
+      }
+      .result small {
+        color: var(--mint);
+        margin-bottom: 6px;
+      }
+      #request {
+        margin: 12px 0 18px;
+      }
+      .safety {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        color: var(--mint);
+        border-bottom: 1px solid #4c7477;
+        margin-bottom: 20px;
+        padding-bottom: 18px;
+      }
+      .safety strong {
+        font:
+          48px/1 Georgia,
+          serif;
+      }
+      .safety p {
+        font-size: 16px;
+      }
+      @media (min-width: 961px) and (max-height: 820px) {
+        .cover {
+          padding: 28px 3%;
+        }
+        .cover h1 {
+          font-size: clamp(40px, 4.1vw, 56px);
+        }
+        .constellation svg {
+          max-height: 430px;
+        }
+        .cover p {
+          font-size: 18px;
+        }
+        .step + .step {
+          margin-top: 16px;
+          padding-top: 16px;
+        }
+        .showcase {
+          gap: 14px;
+        }
+      }
+      @media (max-width: 960px) {
+        .cover {
+          padding: 26px;
+        }
+        .cover h1 {
+          font-size: clamp(35px, 6vw, 46px);
+        }
+        .constellation {
+          max-width: 500px;
+          margin: 16px auto 0;
+        }
+        .showcase .intro {
+          font-size: 17px;
+        }
+        .examples {
+          grid-template-columns: 1fr;
+          gap: 12px;
+          margin: 18px 0;
+        }
+        .examples figure {
+          padding: 16px 20px;
+          margin: 0;
+        }
+        .examples .quote {
+          margin: 8px 0;
+        }
+        .examples h2 {
+          font-size: 20px;
+        }
+        .examples .icon {
+          width: 36px;
+          height: 36px;
+          padding: 7px;
+        }
+      }
+      @media (max-width: 620px) {
+        .cover {
+          padding: 20px 18px;
+        }
+        .cover p {
+          font-size: 16px;
+        }
+        .reach {
+          margin-top: 16px;
+          padding-top: 14px;
+          gap: 12px;
+        }
+        .reach strong {
+          font-size: 36px;
+        }
+        .reach span {
+          font-size: 14px;
+        }
+        .constellation {
+          margin: 16px -14px 0;
+        }
+        .constellation .satellite {
+          font-size: 21px;
+        }
+        .constellation text {
+          font-size: 23px;
+        }
+        .constellation .label {
+          font-size: 18px;
+        }
+        .input {
+          padding: 11px;
+          gap: 4px;
+          display: block;
+        }
+        .input b {
+          font-size: 15px;
+        }
+        .result {
+          font-size: 16px;
+        }
+        .stack .band span,
+        .stack p {
+          font-size: 15px;
+        }
+        nav a {
+          font-size: 12px;
+        }
+        nav a span {
+          font-size: 10px;
+          margin-right: 3px;
+        }
+      }
+      @media print {
+        .cover {
+          display: grid;
+        }
+        .examples {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
     </style>
   </head>
   <body>
@@ -726,140 +941,183 @@
     </header>
     <main>
       <nav aria-label="Briefing chapters">
-        <a href="#relationship"><span>01</span>Consumer</a>
-        <a href="#evidence"><span>02</span>Evidence</a>
+        <a href="#relationship"><span>01</span>Customers</a>
+        <a href="#evidence"><span>02</span>Ecosystems</a>
         <a href="#position"><span>03</span>Bank role</a>
         <a href="#capabilities"><span>04</span>Platform</a>
-        <a href="#journey"><span>05</span>Journeys</a>
-        <a href="#opportunities"><span>06</span>Next step</a>
+        <a href="#journey"><span>05</span>Experiences</a>
+        <a href="#opportunities"><span>06</span>Trust</a>
       </nav>
-      <section data-tech="4">
+      <section class="cover" data-tech="4">
         <div class="copy">
-          <small>01 / Emerging expectation</small>
-          <h1>Banking starts with <em>a goal.</em></h1>
+          <small>01 / The new customer channel</small>
+          <h1>Your customers are in AI ecosystems. <em>Is your bank?</em></h1>
           <p>
-            Instead of switching between a travel site, a calendar and a banking
-            app, people could ask a personal assistant to plan the whole
-            weekend.
+            People can plan, compare and buy through personal assistants. Banks
+            need a place in those conversations, wherever customers choose to
+            start.
           </p>
-          <p>
-            <b>An AI agent can turn that goal into steps,</b> use tools to check
-            facts and act with permission. Customers may come to expect their
-            bank to help wherever they ask.
-          </p>
-          <div class="study">
-            <strong>Why this matters</strong> &nbsp; In a 2025 study of ChatGPT
-            use, 49% of messages sought information or advice.
+          <div class="reach">
+            <strong>18.9m</strong
+            ><span
+              >UK adults visited ChatGPT in August 2026. Ofcom found that
+              Claude.ai’s reach nearly quadrupled in 11 months.</span
+            >
           </div>
         </div>
-        <figure class="poster night">
-          <small>Imagine asking your assistant</small>
-          <blockquote>
-            “Find us a weekend in Edinburgh. Can we go before payday and still
-            cover the bills?”
-          </blockquote>
+        <figure class="constellation">
           <svg
-            viewBox="0 0 620 300"
-            aria-hidden="true"
-            preserveAspectRatio="xMidYMin meet"
+            viewBox="0 0 560 420"
+            role="img"
+            aria-label="Proposed model. Customers choose an assistant such as Muse, ChatGPT or Claude. They could connect travel, shopping and their bank through it."
           >
             <defs>
-              <linearGradient id="sky" x2="0" y2="1">
-                <stop stop-color="#0c3943" />
-                <stop offset="1" stop-color="#359a89" />
-              </linearGradient>
-              <pattern
-                id="arches"
-                width="90"
-                height="90"
-                patternUnits="userSpaceOnUse"
-                y="221"
-              >
-                <path
-                  d="M0 0h90v90H78V60a33 33 0 0 0-66 0v30H0Z"
-                  fill="#072b35"
-                />
-              </pattern>
-              <pattern
-                id="windows"
-                width="25"
-                height="20"
-                patternUnits="userSpaceOnUse"
-                y="189"
-              >
-                <rect width="19" height="11" rx="2" fill="#143f48" />
-              </pattern>
+              <radialGradient id="glow">
+                <stop stop-color="#137366" stop-opacity=".74" />
+                <stop offset="1" stop-color="#137366" stop-opacity="0" />
+              </radialGradient>
             </defs>
-            <path fill="url(#sky)" d="M0 0h620v300H0z" />
-            <circle cx="467" cy="118" r="90" fill="#ffae70" />
-            <path
-              fill="#a4e5cc"
-              d="M0 187 121 103l43 16 75-40 66 31 39-19 113 56 163-71v224H0Z"
-            />
-            <path
-              fill="#4ca895"
-              d="m0 117 109 37 79-29 140 54 161-60 63 24 68-21v178H0Z"
-            />
-            <path
-              fill="#15766e"
-              d="m0 174 84-19 81 15 109-9 113-51 74-6 66 30 93 22v144H0Z"
-            />
-            <path
-              fill="#0c4249"
-              d="M346 140v-18h14v-17h8v-8h9v8h8V80l10-13 10 13v14h11V67h5v6h6v-6h6v28h8V83h16v16h13V83l8-12 8 12v25h17v18l27 26-110-22Z"
-            />
-            <path
-              d="M400 85v5m21-6v5m6-5v5m18 5v5m34-9v5"
-              stroke="#ffce83"
-              stroke-width="3"
-            />
-            <path
-              d="M-20 100C103 75 114 4 210 38s76 89 211 19"
-              stroke="#d5f7dd"
-              stroke-dasharray="5 6"
+            <circle cx="280" cy="204" r="260" fill="url(#glow)" />
+            <g fill="none" stroke="#6bb8a7">
+              <ellipse
+                cx="280"
+                cy="198"
+                rx="235"
+                ry="147"
+                opacity=".5"
+                stroke-dasharray="3 7"
+              />
+              <ellipse cx="280" cy="198" rx="174" ry="110" opacity=".32" />
+              <path
+                d="M280 164V68M190 187Q100 181 90 125M370 187Q460 181 470 125M190 224Q90 235 90 299M370 224Q470 235 470 299"
+                stroke-width="2"
+              />
+              <path
+                d="M280 239V340"
+                stroke="#ffb16f"
+                stroke-width="3"
+                stroke-dasharray="6 6"
+              />
+            </g>
+            <g fill="#dffbf1">
+              <rect x="195" y="25" width="170" height="58" rx="29" />
+              <rect x="22" y="90" width="144" height="58" rx="29" />
+              <rect x="394" y="90" width="144" height="58" rx="29" />
+            </g>
+            <text x="280" y="62">ChatGPT</text>
+            <text x="94" y="127">Muse</text>
+            <text x="466" y="127">Claude</text>
+            <rect
+              x="155"
+              y="161"
+              width="250"
+              height="92"
+              rx="46"
+              fill="#092e38"
+              stroke="#91efd4"
               stroke-width="2"
-              fill="none"
             />
-            <circle
-              cx="421"
-              cy="57"
-              r="6"
-              fill="white"
-              stroke="#0c3943"
-              stroke-width="3"
+            <text class="label" x="280" y="196">CUSTOMER</text>
+            <text class="centre" x="280" y="230">One request</text>
+            <g fill="#123f48" stroke="#6bb8a7">
+              <rect x="19" y="277" width="150" height="59" rx="17" />
+              <rect x="391" y="277" width="150" height="59" rx="17" />
+            </g>
+            <text class="satellite" x="94" y="314">Travel</text>
+            <text class="satellite" x="466" y="314">Shopping</text>
+            <rect
+              x="162"
+              y="328"
+              width="236"
+              height="66"
+              rx="18"
+              fill="#ffb16f"
             />
-            <path fill="#0e5559" d="M0 190q96-43 183 10t241-22 196-19v141H0Z" />
-            <path fill="url(#arches)" d="M0 221h620v79H0z" />
-            <path d="M0 217h620" stroke="#072b35" stroke-width="10" />
-            <path d="M0 181h340q25 0 57 25 5 6-7 6H0Z" fill="#fcf9e8" />
-            <path d="M344 185h18l21 14h-18Z" fill="#0c3943" />
-            <path d="M0 189h335v11H0Z" fill="url(#windows)" />
-            <path stroke="#ff9559" stroke-width="5" d="M0 207h396" />
-            <path stroke="#0c3943" stroke-width="6" d="M88 181v32m150-32v32" />
             <path
-              fill="#072b35"
-              d="M0 300v-38l121 38zm620 0H442l117-44-18 1 23-37h-12l25-42 25 42h-12l30 39Z"
+              d="M191 354l14-9 14 9zm3 4v11m7-11v11m7-11v11m7-11v11m-25 5h29"
+              fill="none"
+              stroke="#092e38"
+              stroke-width="2.3"
             />
+            <text x="298" y="369">Your bank</text>
           </svg>
         </figure>
       </section>
-      <section data-tech="5" hidden>
-        <div class="copy">
-          <small>02 / Market evidence</small>
-          <h1>Banking has entered <em>the conversation.</em></h1>
-          <p>
-            Personal assistants can already build itineraries around a
-            traveller’s plans. In the UK, customers can now bring their own
-            account information into a conversation.
-          </p>
-          <p>
-            <b>Payments are a separate step.</b> A retailer has tested a
-            narrowly defined purchase with a limit set by the customer.
+      <section class="showcase" data-tech="4" hidden>
+        <div>
+          <small>02 / What customers can do today</small>
+          <h1>One request can reach <em>many services.</em></h1>
+          <p class="intro">
+            An AI agent takes a goal, plans the steps and uses connected
+            services to get things done. Customers can choose providers and
+            compare options without starting again in every app.
           </p>
         </div>
-        <figure>
+        <div class="examples">
+          <figure>
+            <div class="flex">
+              <h2>Muse</h2>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 18 9 6l4 7 3-4 5 9ZM17 3v3m-2-1.5h4" />
+              </svg>
+            </div>
+            <div class="quote">From inspiration to itinerary</div>
+            <p>
+              Meta’s UK launch shows how Muse can turn saved travel Reels into a
+              holiday plan and work across websites.
+            </p>
+          </figure>
+          <figure>
+            <div class="flex">
+              <h2>ChatGPT</h2>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 4h16v16H4zM4 9h16M10 9v11m3-5 2 2 3-4" />
+              </svg>
+            </div>
+            <div class="quote">From search to action</div>
+            <p>
+              Connected apps can bring information and interactive controls into
+              the chat. The provider determines which actions it supports.
+            </p>
+          </figure>
+          <figure>
+            <div class="flex">
+              <h2>Claude</h2>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 17h18M4 14a8 8 0 0 1 16 0ZM12 4V2m-2 0h4M6 20h12" />
+              </svg>
+            </div>
+            <div class="quote">From dinner plans to a ride</div>
+            <p>
+              Claude offers connections to services such as Resy and Uber. A
+              customer can bring restaurants and transport into the same plan.
+            </p>
+          </figure>
+        </div>
+        <p class="intro">
+          <b>On Apple’s 2026 UK free iPhone chart,</b> ChatGPT ranked second and
+          Claude fourteenth. These are now important places for banks to reach
+          customers.
+        </p>
+      </section>
+      <section data-tech="3" hidden>
+        <div class="copy">
+          <small>03 / The bank’s opportunity</small>
+          <h1>Let customers <em>bring their bank.</em></h1>
+          <p>
+            If the bank only appears at checkout, someone else helps the
+            customer decide what to buy. A bank can help earlier by making
+            balances and spending history available with permission.
+          </p>
+          <p>
+            <b>Stay visible through payment.</b> Let customers connect an
+            account, recognise who provides the service and return to the bank
+            for support.
+          </p>
+        </div>
+        <figure class="proof">
           <div class="case">
-            <b>TrueLayer for Agents</b><small>Launched · UK</small>
+            <b>TrueLayer for Agents</b><small>UK launch</small>
           </div>
           <div class="lane">
             <span
@@ -881,8 +1139,8 @@
             >
           </div>
           <p>
-            Customers can ask what they spend on subscriptions. This connection
-            cannot move money.
+            UK customers can ask Claude about spending using live account data.
+            This connection cannot move money.
           </p>
           <div class="line"></div>
           <div class="case">
@@ -908,66 +1166,33 @@
             >
           </div>
           <p>
-            A checkout agent paid for an order from a linked account. The
-            customer authorised the arrangement in their bank app.
-          </p>
-        </figure>
-      </section>
-      <section data-tech="3" hidden>
-        <div class="copy">
-          <small>03 / Strategic opportunity</small>
-          <h1>Help people choose <em>before checkout.</em></h1>
-          <p>
-            If the conversation starts elsewhere, a bank can still shape the
-            decision. It can supply up-to-date figures, explain what they cover
-            and offer help when something looks wrong.
-          </p>
-          <p>
-            <b>The opportunity for the bank</b> is to make that expertise
-            available in its own app and through assistants its customers
-            choose.
-          </p>
-        </div>
-        <figure class="paper">
-          <small>Illustrative reply · Edinburgh trip</small>
-          <blockquote>
-            “The £240 trip would leave you £30 short for the bills you listed.”
-          </blockquote>
-          <div class="ticket">
-            <div class="flex"><b>Available now</b><strong>£840</strong></div>
-            <div class="bar" aria-hidden="true"><i></i></div>
-            <div class="legend"><b>£630 for bills</b><b>£210 left</b></div>
-            <p>
-              The bank supplied the balance. You listed the bills due before
-              payday.
-            </p>
-          </div>
-          <p>
-            <b>Assistant</b> &nbsp; A later train brings the trip down to £185,
-            leaving £25 after bills. Shall I show you the times?
+            In a separate UK pilot, a checkout agent paid from a linked account
+            within a spending limit the customer set with their bank.
           </p>
         </figure>
       </section>
       <section data-tech="1" hidden>
         <div class="copy">
-          <small>04 / The proposed platform</small>
-          <h1>One bank, <em>many assistants.</em></h1>
+          <small>04 / How agentBANK works</small>
+          <h1>One bank service, <em>many ecosystems.</em></h1>
           <p>
-            agentBANK is a reference platform. It gives software a catalogue of
-            banking actions, each with defined inputs and a result the assistant
-            can use.
+            <b
+              >agentBANK turns bank services into tools an assistant can use.</b
+            >
+            A bank can choose which tools to offer through each partner and
+            reuse the same services in its own app.
           </p>
           <p>
-            <b>The bank owns the service.</b> A product team can reuse the same
-            balance check in different experiences. The bank checks access and
-            records the request.
+            <b>For example,</b> a travel assistant could request a balance
+            without permission to make a payment. The bank checks access,
+            returns the figure if allowed and records the call.
           </p>
         </div>
         <figure class="night stack">
-          <small>Two ways to reach the same services</small>
+          <small>Reference platform · proposed connections</small>
           <div class="ports">
-            <div class="pill">AI assistant</div>
-            <div class="pill">Bank application</div>
+            <div class="pill">Bank app</div>
+            <div class="pill">Partner assistant</div>
           </div>
           <svg
             class="bridge"
@@ -978,11 +1203,8 @@
             <path d="M100 0v15h200V0M200 15v15" />
           </svg>
           <div class="band">
-            <strong>14 banking tools</strong
-            ><span
-              >Model Context Protocol (MCP) for assistants<br />Software
-              development kit (SDK) for apps</span
-            >
+            <strong>agentBANK · 14 tools</strong
+            ><span>Defined inputs and results for each action</span>
           </div>
           <svg
             class="bridge"
@@ -993,86 +1215,99 @@
             <path d="M200 0v30M66 30V15h268v15" />
           </svg>
           <div class="ports">
-            <div class="pill">Accounts</div>
-            <div class="pill">Cards</div>
-            <div class="pill">Payments</div>
+            <div class="pill">Get balance</div>
+            <div class="pill">Block card</div>
+            <div class="pill">Send payment</div>
           </div>
-          <div class="flex">Examples from 10 banking domains</div>
+          <div class="flex">Bank permission checks and audit records</div>
           <div class="line"></div>
           <p>
-            UK Open Banking formats describe account and payment requests. The
-            BIAN model groups services by banking function.
+            Assistants can discover tools through the Model Context Protocol
+            (MCP). App developers use a software kit. Both call the same banking
+            services.
           </p>
+        </figure>
+      </section>
+      <section hidden data-tech="5">
+        <div class="copy">
+          <small>05 / Blending services</small>
+          <h1>One plan across <em>several providers.</em></h1>
+          <p id="context"></p>
+          <div class="tools" role="group" aria-label="Choose an experience">
+            <button class="choice" aria-pressed="true">Live music</button
+            ><button class="choice" aria-pressed="false">Moving home</button
+            ><button class="choice" aria-pressed="false">Travel</button>
+          </div>
+          <p>
+            <b>Illustrative experiences.</b> The banking tools exist in the
+            reference platform. These partner connections and customer journeys
+            are proposals.
+          </p>
+        </div>
+        <figure class="mix" aria-live="polite" aria-atomic="true">
+          <small>Customer request</small>
+          <blockquote id="request"></blockquote>
+          <div id="route"></div>
+          <div class="join"></div>
+          <div class="result">
+            <small>What the assistant can offer</small>
+            <div id="outcome"></div>
+          </div>
         </figure>
       </section>
       <section data-tech="2" hidden>
         <div class="copy">
-          <small>05 / Reuse in practice</small>
-          <h1>New journeys from <em>familiar services.</em></h1>
-          <p>
-            An assistant can reuse the same balance check to plan a trip or pay
-            a friend. Choose a request to see which services work together.
-          </p>
-          <div class="tools" role="group" aria-label="Choose a journey">
-            <button class="choice" aria-pressed="true">Plan a trip</button
-            ><button class="choice" aria-pressed="false">Lost card</button
-            ><button class="choice" aria-pressed="false">Pay a friend</button>
-          </div>
-          <p>
-            <b>agentBANK implements the tools.</b> The conversations and
-            approval steps illustrate how a product could use them.
-          </p>
-        </div>
-        <figure aria-live="polite" aria-atomic="true">
-          <small>Illustrative journey</small>
-          <blockquote id="request"></blockquote>
-          <div class="route" id="route"></div>
-        </figure>
-      </section>
-      <section data-tech="5" hidden>
-        <div class="copy">
           <small>06 / Leadership decision</small>
-          <h1>Make the bank a partner in <em>everyday decisions.</em></h1>
+          <h1>The customer chooses. <em>The bank stays accountable.</em></h1>
           <p>
-            Sponsor one service across two channels. Give the bank’s own app and
-            a partner assistant the same tools to help people plan a purchase.
+            The FCA expects banks to meet their obligations when using
+            third-party AI. Check which activities need authorisation and agree
+            who handles problems before launch.
           </p>
           <p>
-            <b>Start with the trip.</b> Can people find an option that fits
-            their plans and still cover their bills?
+            <b>Start with one read-only partner trial.</b> Measure whether
+            customers can compare the full cost, explain what they shared and
+            stop access. Require a separate review before enabling payments.
           </p>
         </div>
         <figure class="night">
-          <small>Proposed trial · no live funds</small>
-          <div class="line"></div>
+          <div class="safety">
+            <strong>73%</strong>
+            <p>
+              of UK online adults told Ofcom they would feel uncomfortable
+              letting AI make purchases for them.
+            </p>
+          </div>
+          <small style="margin-bottom: 16px"
+            >Proposed safeguards for live use</small
+          >
           <div class="step">
             <span class="big">01</span>
             <div>
-              <b>Compare two experiences</b>
+              <b>Connect on the customer’s terms</b>
               <p>
-                Give people the same trip and sample accounts. Compare using the
-                bank app alongside a travel site with asking an assistant.
+                Verify the partner. Show which account, data and actions the
+                customer is allowing, and for how long.
               </p>
             </div>
           </div>
           <div class="step">
             <span class="big">02</span>
             <div>
-              <b>Measure the difference</b>
+              <b>Enforce limits at the bank</b>
               <p>
-                Track who spots the shortfall, how long it takes and whether
-                they can explain which bills were included.
+                Check each request against permission. For a purchase, show the
+                payee and amount for approval.
               </p>
             </div>
           </div>
           <div class="step">
             <span class="big">03</span>
             <div>
-              <b>Decide when to expand</b>
+              <b>Make help easy to find</b>
               <p>
-                Expand only if understanding improves. Before testing payments,
-                agree who can act, how customers approve and where they get
-                help.
+                Give a bank receipt, a way to revoke access and a person to
+                contact. Monitor outcomes and resolve harm.
               </p>
             </div>
           </div>
@@ -1087,56 +1322,59 @@
       </footer>
       <details>
         <summary>Sources and scope</summary>
+
         <p>
-          01 · An
-          <a href="https://openai.com/index/how-people-are-using-chatgpt/"
-            >OpenAI study of 1.5 million conversations</a
-          >
-          classified 49% of messages as “Asking”. This measures general use, not
-          demand for banking.
+          01–02 ·
           <a
-            href="https://blog.google/products-and-platforms/products/gemini/how-gemini-plans-trips/"
-            >Google’s trip planning example</a
+            href="https://www.ofcom.org.uk/media-use-and-attitudes/online-habits/half-of-brits-wary-of-ai-as-chatbot-use-becomes-commonplace"
+            >Ofcom’s Online Nation 2026 findings</a
+          >
+          cover reach from September 2025 to August 2026 and attitudes to AI
+          purchases.
+          <a href="https://apps.apple.com/gb/iphone/story/id6822888594"
+            >Apple’s UK chart</a
+          >
+          ranks free iPhone apps. These figures measure different things and do
+          not establish demand for banking through an assistant.
+        </p>
+        <p>
+          02 · Provider descriptions of
+          <a
+            href="https://about.fb.com/news/2026/11/introducing-muse-in-the-uk-a-personal-ai-agent-you-control/"
+            >Muse in the UK</a
+          >,
+          <a
+            href="https://help.openai.com/en/articles/11487775-connectors-in-chatgpt"
+            >ChatGPT connected apps</a
           >
           and
-          <a href="https://openai.com/index/introducing-chatgpt-agent/"
-            >OpenAI’s agent overview</a
-          >
-          illustrate planning with context and acting through tools. The
-          Edinburgh request is fictional.
+          <a href="https://claude.com/changelog/everyday-connectors"
+            >Claude connectors</a
+          >. Availability depends on market, provider and account.
         </p>
         <p>
-          02 · TrueLayer describes its
+          03 · TrueLayer’s
           <a
             href="https://truelayer.com/newsroom/uk-consumers-can-now-ask-claude-about-their-money-using-live-bank-data/"
-            >UK launch on 10 December 2026</a
+            >10 December 2026 launch</a
           >
-          and <a href="https://agents.truelayer.com/">read-only access</a>. Its
+          provides <a href="https://agents.truelayer.com/">read-only access</a>.
+          The
           <a
             href="https://truelayer.com/newsroom/papa-johns-truelayer-agentic-pay-by-bank/"
-            >2 December 2026 merchant pilot</a
+            >2 December 2026 checkout pilot</a
           >
-          tested a separate payment arrangement. Neither example establishes
-          widespread adoption.
+          was a separate payment arrangement.
         </p>
         <p>
-          03 &amp; 06 · The
-          <a
-            href="https://www.fca.org.uk/firms/innovation/ai-approach/agentic-ai"
-            >Financial Conduct Authority’s guidance on agentic AI</a
-          >
-          discusses consumer benefits and firms’ responsibilities. The strategy,
-          figures and trial design here are proposals.
-        </p>
-        <p>
-          04 &amp; 05 · See the
+          04–05 · See the
           <a
             href="https://modelcontextprotocol.io/specification/2025-11-25/server/tools"
-            >MCP tool specification</a
-          >, the
+            >MCP specification</a
+          >,
           <a
             href="https://github.com/watsongm/agentbank/blob/main/mcp-server/index.js"
-            >tool catalogue</a
+            >tools</a
           >,
           <a href="https://github.com/watsongm/agentbank/blob/main/sdk/index.js"
             >developer kit</a
@@ -1145,8 +1383,28 @@
           <a
             href="https://github.com/watsongm/agentbank/blob/main/backend/src/server.ts"
             >bank services</a
-          >. agentBANK is a reference implementation using sample data. No live
-          integration with the providers above is implied.
+          >. agentBANK uses sample data. The diagrams illustrate a proposed
+          model and do not represent live integrations with the named services.
+          The demo credential grants broad access.
+        </p>
+        <p>
+          06 · The FCA describes
+          <a
+            href="https://www.fca.org.uk/firms/innovation/ai-approach/agentic-ai"
+            >firms’ responsibilities</a
+          >
+          and
+          <a
+            href="https://www.fca.org.uk/publications/good-and-poor-practice/personal-ai-agents"
+            >good practice for personal agents</a
+          >. Open Banking Limited’s
+          <a
+            href="https://docs.openbanking.org.uk/docs/good-practice-guidance-regarding-the-use-of-ai-agents"
+            >interim guidance</a
+          >
+          is voluntary. The proposed safeguards require implementation and
+          validation for each use case. This reference platform does not
+          establish regulatory compliance.
         </p>
       </details>
     </main>
@@ -1156,47 +1414,37 @@
       const sections = [...document.querySelectorAll("section")];
       const journeys = [
         [
-          "“Can we go before payday?”",
-          ["Read the balance", "The bank returns the amount available now."],
-          [
-            "Review transactions",
-            "The assistant highlights regular costs and asks which bills are still due.",
-          ],
-          [
-            "Compare dates",
-            "The assistant uses the bills you confirm to compare two weekends.",
-          ],
+          "“Find two seats we can afford and get us home tonight.”",
+          ["Tickets", "Available seats and the total price with fees."],
+          ["Transport", "Last trains and fares after the show."],
+          ["Bank", "Available balance, with the customer’s permission."],
+          "“The balcony seats leave enough for the last train and your £50 buffer. The stalls would take you below it.”",
         ],
         [
-          "“I left my card on the train.”",
+          "“Help me move without paying twice for broadband.”",
           [
-            "Check card details",
-            "The bank returns the status of the card you identify.",
+            "Broadband",
+            "Contract end date, final bill and installation slots.",
           ],
-          [
-            "Block the card",
-            "After you confirm, the assistant requests a block and shows the bank’s reply.",
-          ],
-          [
-            "Review transactions",
-            "The assistant shows recent activity so you can flag unfamiliar spending with the bank.",
-          ],
+          ["Calendar", "Moving day and when someone can be home."],
+          ["Bank", "Recent transactions showing the last broadband payment."],
+          "“Your contract runs until Friday. The new provider can install on Saturday morning while you’re home, with no overlap in bills.”",
         ],
         [
-          "“Send Alex my share of the hotel.”",
+          "“My flight was cancelled. Can I get home tonight?”",
+          ["Airline", "Rebooking choices and the expected refund date."],
+          ["Rail", "Seats and fares for the next trains."],
           [
-            "Read the balance",
-            "The assistant checks the available amount and asks you to confirm the recipient and sum.",
+            "Bank",
+            "Funds available now and the status of the customer’s card.",
           ],
-          [
-            "Initiate payment",
-            "The bank receives a payment instruction and returns a reference.",
-          ],
-          [
-            "Check payment status",
-            "The assistant uses the reference to check whether the transfer completed.",
-          ],
+          "“You have enough for tonight’s train without waiting for the refund. The replacement flight costs more than you have available.”",
         ],
+      ];
+      const context = [
+        "A ticket seller knows the seat price. A rail operator knows the last train. The bank knows the available balance. Together they can help the customer plan the whole night.",
+        "The bank can identify a regular payment. The broadband provider knows when the contract ends. A free slot in the customer’s calendar turns those facts into a plan for moving day.",
+        "The airline knows when a refund is due. The bank knows what the customer can spend today. Combining those details with live rail fares reveals another way home.",
       ];
       const choices = [...document.querySelectorAll(".choice")];
       function choose(i) {
@@ -1204,11 +1452,13 @@
           button.setAttribute("aria-pressed", String(i === j)),
         );
         const [request, ...steps] = journeys[i];
+        el("context").textContent = context[i];
+        el("outcome").textContent = steps.pop();
         el("request").textContent = request;
         el("route").innerHTML = steps
           .map(
-            ([name, note], j) =>
-              `<div class="stop"><span>${j + 1}</span><div><b>${name}</b><p>${note}</p></div></div>`,
+            ([name, note]) =>
+              `<div class="input"><b>${name}</b><p>${note}</p></div>`,
           )
           .join("");
       }
